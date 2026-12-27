@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../models/map_node.dart';
 import '../models/npc_data.dart';
 import '../models/game_room.dart';
+import '../widgets/gm_music_menu_button.dart';
 
 class OverworldMapView extends StatefulWidget {
   const OverworldMapView({super.key});
@@ -515,6 +516,7 @@ class _OverworldMapViewState extends State<OverworldMapView> {
         ),
         actions: [
           if (syncService.isGm) ...[
+            const GmMusicMenuButton(),
             IconButton(
               icon: const Icon(Icons.download, color: VttTheme.accent),
               tooltip: "Esporta Configurazione JSON",

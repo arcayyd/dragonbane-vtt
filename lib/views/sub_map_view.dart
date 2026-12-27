@@ -17,6 +17,7 @@ import '../scenes/vtt_scene_widgets.dart';
 import '../scenes/scene_engine.dart';
 import '../scenes/scene_registry.dart';
 import '../scenes/scene_models.dart';
+import '../widgets/gm_music_menu_button.dart';
 
 class SubMapView extends StatefulWidget {
   static int lastCavernaSceneIndex = 0;
@@ -1537,7 +1538,9 @@ class _SubMapViewState extends State<SubMapView> {
               subMapId: widget.subMapId,
             ),
 
-            if (room.revealedHandouts['show_anguilla_handout'] == 1)
+            if (!syncService.isGm &&
+                room.revealedHandouts['show_anguilla_handout'] == 1 &&
+                !_locallyClosedHandouts.contains('show_anguilla_handout'))
               ..._buildSharedHandoutPopupOverlay(
                 room,
                 syncService,
@@ -1551,7 +1554,7 @@ class _SubMapViewState extends State<SubMapView> {
                 room,
                 syncService,
                 handoutKey: 'show_brigante_handout',
-                title: "IL BRIGANTE SOPRAVVISSUTO",
+                title: "VITTIMA DELLA PROGENIE",
                 assetPath: 'assets/images/brigante_handout.jpg',
                 width: 480,
                 height: 520,
@@ -1611,13 +1614,6 @@ class _SubMapViewState extends State<SubMapView> {
                       icon: Icons.visibility_off,
                     );
                   }
-                  if (a.label == "Fight anguilla" && room.revealedHandouts['show_anguilla_handout'] == 1) {
-                    return DirectionButtonData(
-                      label: "Chiudi anguilla",
-                      targetSceneIndex: a.targetSceneIndex,
-                      icon: Icons.close,
-                    );
-                  }
                   if (a.label == "Mostra brigante" && room.revealedHandouts['show_brigante_handout'] == 1) {
                     return DirectionButtonData(
                       label: "Nascondi brigante",
@@ -1664,7 +1660,7 @@ class _SubMapViewState extends State<SubMapView> {
                           "assets/images/matriarca_statblock_2.jpg",
                         ],
                       );
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("matriarca")) {
+                    } else if (actionLabel != null && (actionLabel.toLowerCase() == "rivela matriarca" || actionLabel.toLowerCase() == "nascondi matriarca")) {
                       if (room.revealedHandouts['reveal_matriarca'] == 1) {
                         syncService.hideHandout('reveal_matriarca');
                       } else {
@@ -1672,23 +1668,20 @@ class _SubMapViewState extends State<SubMapView> {
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("profezie")) {
                       _showProfezieOracoloDialog(context);
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("anguilla")) {
-                      if (room.revealedHandouts['show_anguilla_handout'] == 1) {
-                        syncService.hideHandout('show_anguilla_handout');
-                      } else {
-                        syncService.revealHandout('show_anguilla_handout');
-                      }
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("brigante")) {
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight anguilla") {
+                      syncService.revealHandout('show_anguilla_handout');
+                      _showGmStatblockImageDialog(context, "L'ANGUILLA BESTIALE (SOLO GM)", "assets/images/anguilla_statblock.jpg");
+                    } else if (actionLabel != null && (actionLabel.toLowerCase() == "mostra brigante" || actionLabel.toLowerCase() == "nascondi brigante")) {
                       if (room.revealedHandouts['show_brigante_handout'] == 1) {
                         syncService.hideHandout('show_brigante_handout');
                       } else {
                         syncService.revealHandout('show_brigante_handout');
                       }
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("ragnetti")) {
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragnetti") {
                       _showGmStatblockImageDialog(context, "RAGNETTO (SOLO GM)", "assets/images/ragnetti_statblock.jpg");
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("ragni giganti")) {
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragni giganti") {
                       _showGmStatblockImageDialog(context, "RAGNO GIGANTE (SOLO GM)", "assets/images/ragni_giganti_statblock.jpg");
-                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("agra")) {
+                    } else if (actionLabel != null && (actionLabel.toLowerCase() == "fight agra" || actionLabel.toLowerCase() == "chiudi agra")) {
                       if (room.revealedHandouts['show_agra_handout'] == 1) {
                         syncService.hideHandout('show_agra_handout');
                       } else {
@@ -1846,6 +1839,7 @@ class _SubMapViewState extends State<SubMapView> {
             },
           ),
           if (syncService.isGm) ...[
+            const GmMusicMenuButton(),
             if (sceneIndex > 0)
               TextButton.icon(
                 icon: const Icon(Icons.history, color: VttTheme.accent, size: 18),
@@ -2746,43 +2740,6 @@ class _SubMapViewState extends State<SubMapView> {
         );
       }
 
-      if (room.revealedHandouts['show_anguilla_handout'] == 1) {
-        extraWidgets.add(
-          Container(
-            margin: const EdgeInsets.only(top: 16),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: const Color(0xff181513),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xffdfc48c), width: 1.5),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  "STATBLOCK - L'ANGUILLA BESTIALE",
-                  style: GoogleFonts.cinzel(
-                    color: const Color(0xffdfc48c),
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: Image.asset(
-                    'assets/images/anguilla_statblock.jpg',
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-
       if (room.revealedHandouts['show_agra_handout'] == 1) {
         extraWidgets.add(
           Container(
@@ -3311,6 +3268,7 @@ class _SubMapViewState extends State<SubMapView> {
                         syncService.hideHandout(handoutKey);
                       } else {
                         setState(() {
+                          _locallyClosedHandouts.add(handoutKey);
                           room.revealedHandouts[handoutKey] = 0;
                         });
                       }

@@ -1,6 +1,6 @@
 {
   "roomCode": "DRGN1",
-  "activeMapId": "caverna_oracolo",
+  "activeMapId": "overworld",
   "characters": {
     "pc_krag": {
       "id": "pc_krag",
@@ -928,8 +928,10 @@
     "show_maladuk_symbol": 0,
     "cripta_cavaliere": 1,
     "cripta_guardiola": 0,
-    "caverna_oracolo": 0,
-    "reveal_matriarca": 0,
-    "foresta": 0
+    "caverna_oracolo": 10,
+    "reveal_matriarca": 1,
+    "foresta": 0,
+    "show_anguilla_handout": 0,
+    "show_brigante_handout": 0
   }
 }
