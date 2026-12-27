@@ -1519,11 +1519,13 @@ class _SubMapViewState extends State<SubMapView> {
 
             // Animated overlay (from registry)
             Positioned.fill(
-              child: switch (effectiveOverlay) {
-                SceneOverlay.smoke => const AnimatedSmokeOverlay(),
-                SceneOverlay.sunlight => const AnimatedSunlightOverlay(),
-                SceneOverlay.none => const SizedBox.shrink(),
-              },
+              child: IgnorePointer(
+                child: switch (effectiveOverlay) {
+                  SceneOverlay.smoke => const AnimatedSmokeOverlay(),
+                  SceneOverlay.sunlight => const AnimatedSunlightOverlay(),
+                  SceneOverlay.none => const SizedBox.shrink(),
+                },
+              ),
             ),
 
             // Handout card for this scene (delegated to engine)
@@ -1535,27 +1537,62 @@ class _SubMapViewState extends State<SubMapView> {
               subMapId: widget.subMapId,
             ),
 
+            if (room.revealedHandouts['show_anguilla_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_anguilla_handout',
+                title: "L'ANGUILLA BESTIALE",
+                assetPath: 'assets/images/anguilla_handout.jpg',
+              ),
+
+            if (room.revealedHandouts['show_brigante_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_brigante_handout',
+                title: "IL BRIGANTE SOPRAVVISSUTO",
+                assetPath: 'assets/images/brigante_handout.jpg',
+                width: 480,
+                height: 520,
+              ),
+
+            if (room.revealedHandouts['show_agra_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_agra_handout',
+                title: "AGRA",
+                assetPath: 'assets/images/agra_handout.jpg',
+                width: 480,
+                height: 540,
+              ),
+
             // Cinematic gradient bars
             Positioned(
               top: 0, left: 0, right: 0, height: 100,
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.black.withOpacity(0.8), Colors.transparent],
+              child: IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.black.withOpacity(0.8), Colors.transparent],
+                    ),
                   ),
                 ),
               ),
             ),
             Positioned(
               bottom: 0, left: 0, right: 0, height: 150,
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [Colors.black.withOpacity(0.8), Colors.transparent],
+              child: IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [Colors.black.withOpacity(0.8), Colors.transparent],
+                    ),
                   ),
                 ),
               ),
@@ -1572,6 +1609,27 @@ class _SubMapViewState extends State<SubMapView> {
                       label: "Nascondi Matriarca",
                       targetSceneIndex: a.targetSceneIndex,
                       icon: Icons.visibility_off,
+                    );
+                  }
+                  if (a.label == "Fight anguilla" && room.revealedHandouts['show_anguilla_handout'] == 1) {
+                    return DirectionButtonData(
+                      label: "Chiudi anguilla",
+                      targetSceneIndex: a.targetSceneIndex,
+                      icon: Icons.close,
+                    );
+                  }
+                  if (a.label == "Mostra brigante" && room.revealedHandouts['show_brigante_handout'] == 1) {
+                    return DirectionButtonData(
+                      label: "Nascondi brigante",
+                      targetSceneIndex: a.targetSceneIndex,
+                      icon: Icons.close,
+                    );
+                  }
+                  if (a.label == "Fight Agra" && room.revealedHandouts['show_agra_handout'] == 1) {
+                    return DirectionButtonData(
+                      label: "Chiudi Agra",
+                      targetSceneIndex: a.targetSceneIndex,
+                      icon: Icons.close,
                     );
                   }
                   return a;
@@ -1597,6 +1655,15 @@ class _SubMapViewState extends State<SubMapView> {
                       } else {
                         syncService.revealHandout('show_ambrosius_handout');
                       }
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("fight matriarca")) {
+                      _showGmStatblockImagesDialog(
+                        context,
+                        "IL RAGNO MATRIARCA SAAK'SHAL (SOLO GM)",
+                        const [
+                          "assets/images/matriarca_statblock_1.jpg",
+                          "assets/images/matriarca_statblock_2.jpg",
+                        ],
+                      );
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("matriarca")) {
                       if (room.revealedHandouts['reveal_matriarca'] == 1) {
                         syncService.hideHandout('reveal_matriarca');
@@ -1605,6 +1672,28 @@ class _SubMapViewState extends State<SubMapView> {
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("profezie")) {
                       _showProfezieOracoloDialog(context);
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("anguilla")) {
+                      if (room.revealedHandouts['show_anguilla_handout'] == 1) {
+                        syncService.hideHandout('show_anguilla_handout');
+                      } else {
+                        syncService.revealHandout('show_anguilla_handout');
+                      }
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("brigante")) {
+                      if (room.revealedHandouts['show_brigante_handout'] == 1) {
+                        syncService.hideHandout('show_brigante_handout');
+                      } else {
+                        syncService.revealHandout('show_brigante_handout');
+                      }
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("ragnetti")) {
+                      _showGmStatblockImageDialog(context, "RAGNETTO (SOLO GM)", "assets/images/ragnetti_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("ragni giganti")) {
+                      _showGmStatblockImageDialog(context, "RAGNO GIGANTE (SOLO GM)", "assets/images/ragni_giganti_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("agra")) {
+                      if (room.revealedHandouts['show_agra_handout'] == 1) {
+                        syncService.hideHandout('show_agra_handout');
+                      } else {
+                        syncService.revealHandout('show_agra_handout');
+                      }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("foresta di ferro")) {
                       syncService.changeActiveMap('foresta');
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("evento casuale")) {
@@ -2657,6 +2746,80 @@ class _SubMapViewState extends State<SubMapView> {
         );
       }
 
+      if (room.revealedHandouts['show_anguilla_handout'] == 1) {
+        extraWidgets.add(
+          Container(
+            margin: const EdgeInsets.only(top: 16),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xff181513),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xffdfc48c), width: 1.5),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "STATBLOCK - L'ANGUILLA BESTIALE",
+                  style: GoogleFonts.cinzel(
+                    color: const Color(0xffdfc48c),
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.2,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    'assets/images/anguilla_statblock.jpg',
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      if (room.revealedHandouts['show_agra_handout'] == 1) {
+        extraWidgets.add(
+          Container(
+            margin: const EdgeInsets.only(top: 16),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xff181513),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xffdfc48c), width: 1.5),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "STATBLOCK - AGRA E ORCO GUERRIERO",
+                  style: GoogleFonts.cinzel(
+                    color: const Color(0xffdfc48c),
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.2,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    'assets/images/agra_statblock.jpg',
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
       if (room.revealedHandouts['show_harga_handout'] == 1) {
         extraWidgets.add(
           Container(
@@ -3091,6 +3254,149 @@ class _SubMapViewState extends State<SubMapView> {
     );
   }
 
+  List<Widget> _buildSharedHandoutPopupOverlay(
+    GameRoom room,
+    VttSyncService syncService, {
+    required String handoutKey,
+    required String title,
+    required String assetPath,
+    double width = 680,
+    double height = 500,
+  }) {
+    return [
+      Container(
+        color: Colors.black.withOpacity(0.75),
+      ),
+      Center(
+        child: Container(
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            color: const Color(0xff141210),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xffdfc48c), width: 2),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.9),
+                blurRadius: 25,
+                offset: const Offset(0, 12),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: GoogleFonts.cinzel(
+                        color: const Color(0xffdfc48c),
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 2.0,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: Color(0xff8a1c1c), size: 24),
+                    tooltip: "Chiudi Handout",
+                    onPressed: () {
+                      if (syncService.isGm) {
+                        syncService.hideHandout(handoutKey);
+                      } else {
+                        setState(() {
+                          room.revealedHandouts[handoutKey] = 0;
+                        });
+                      }
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              const Divider(color: Color(0xff3d332a), height: 12, thickness: 1),
+              const SizedBox(height: 12),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    assetPath,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  void _showGmStatblockImageDialog(BuildContext context, String title, String assetPath) {
+    _showGmStatblockImagesDialog(context, title, [assetPath]);
+  }
+
+  void _showGmStatblockImagesDialog(BuildContext context, String title, List<String> assetPaths) {
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          backgroundColor: const Color(0xff1b1714),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: VttTheme.accent, width: 1.5),
+          ),
+          title: Row(
+            children: [
+              const Icon(Icons.warning_amber_rounded, color: VttTheme.accent, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: GoogleFonts.cinzel(
+                    color: VttTheme.accent,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          content: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 660, maxHeight: 650),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (int i = 0; i < assetPaths.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(assetPaths[i], fit: BoxFit.contain),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
+              child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   void _showProfezieOracoloDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -3188,6 +3494,52 @@ class _SubMapViewState extends State<SubMapView> {
                       "nel fuoco la torre non trova più pace.\n\n"
                       "Una foglia che il vento non porta,\n"
                       "una chiave che attende la porta.",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "SE CHIEDONO DELL'IMPERATORE DRAGO:",
+                    style: GoogleFonts.cinzel(
+                      color: const Color(0xffdfc48c),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: const Text(
+                      "Otto secoli fa divampava la guerra,\n"
+                      "draghi e demoni si contendean la terra.\n\n"
+                      "Eledain, Imperatore Drago e signore,\n"
+                      "forgiò Um-Durman con un pezzo del cuore.\n\n"
+                      "Ordine e caos sul filo sottile,\n"
+                      "non sa la lama chi è giusto o chi è vile.\n\n"
+                      "Nella mano libera è lama di vita,\n"
+                      "nella mano avida, lama maledita.\n\n"
+                      "Morto l’Imperatore, la lama fu celata,\n"
+                      "nel ventre della pietra, dimenticata.\n\n"
+                      "Quattro venti, quattro contrade,\n"
+                      "quattro frammenti per quattro strade.\n\n"
+                      "Ricomponete il re di pietra spezzato,\n"
+                      "e si aprirà ciò che fu serrato.\n\n"
+                      "Lo brama la Fiamma, lo brama il Nero,\n"
+                      "ed entrambi giurano d’essere nel vero.\n\n"
+                      "Le spoglie del drago, da secoli mute,\n"
+                      "riposano in luogo di cose perdute.",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 13.5,

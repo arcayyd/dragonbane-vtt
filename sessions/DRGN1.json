@@ -928,7 +928,8 @@
     "show_maladuk_symbol": 0,
     "cripta_cavaliere": 1,
     "cripta_guardiola": 0,
-    "caverna_oracolo": 3,
-    "reveal_matriarca": 0
+    "caverna_oracolo": 0,
+    "reveal_matriarca": 0,
+    "foresta": 0
   }
 }

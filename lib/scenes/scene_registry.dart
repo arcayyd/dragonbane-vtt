@@ -1454,6 +1454,11 @@ const Map<String, SceneConfig> sceneRegistry = {
         ),
         gmActions: [
           DirectionButtonData(
+            label: "Fight anguilla",
+            targetSceneIndex: 5,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
             label: "Vai indietro: Fiume Sotterraneo (#5)",
             targetSceneIndex: 4,
             icon: Icons.arrow_back,
@@ -1564,6 +1569,11 @@ const Map<String, SceneConfig> sceneRegistry = {
         ),
         gmActions: [
           DirectionButtonData(
+            label: "Fight Agra",
+            targetSceneIndex: 8,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
             label: "Vai a Sud: Foresta di Ferro",
             targetSceneIndex: 8,
             icon: Icons.south,
@@ -1598,6 +1608,11 @@ const Map<String, SceneConfig> sceneRegistry = {
               "✦ Evento Casuale: Tira un D10 sulla tabella di pag. 61 per ogni intervallo completo passato qui.",
         ),
         gmActions: [
+          DirectionButtonData(
+            label: "Fight Ragnetti",
+            targetSceneIndex: 9,
+            icon: Icons.warning_amber_rounded,
+          ),
           DirectionButtonData(
             label: "Vai a Nord: Nido della Progenie (#9)",
             targetSceneIndex: 10,
@@ -1652,6 +1667,16 @@ const Map<String, SceneConfig> sceneRegistry = {
         ),
         gmActions: [
           DirectionButtonData(
+            label: "Fight ragni giganti",
+            targetSceneIndex: 10,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
+            label: "Mostra brigante",
+            targetSceneIndex: 10,
+            icon: Icons.person_outline,
+          ),
+          DirectionButtonData(
             label: "Vai a Sud: Tana dei Ragnetti (#8)",
             targetSceneIndex: 9,
             icon: Icons.south,
@@ -1694,6 +1719,11 @@ const Map<String, SceneConfig> sceneRegistry = {
               "degli anni. L’intera ricchezza equivale a sei tesori, ma non può essere ottenuta senza prima uccidere l’antico ragno.",
         ),
         gmActions: [
+          DirectionButtonData(
+            label: "Fight matriarca",
+            targetSceneIndex: 11,
+            icon: Icons.warning_amber_rounded,
+          ),
           DirectionButtonData(
             label: "Rivela Matriarca",
             targetSceneIndex: 11,
