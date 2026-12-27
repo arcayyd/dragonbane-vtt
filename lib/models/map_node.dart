@@ -48,6 +48,30 @@ class MapNode {
       subMapId: json['subMapId'] ?? 'overworld',
     );
   }
+
+  MapNode copyWith({
+    String? id,
+    String? name,
+    String? description,
+    double? xPercent,
+    double? yPercent,
+    bool? isGmOnly,
+    bool? isLocked,
+    String? targetSubMap,
+    String? subMapId,
+  }) {
+    return MapNode(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      xPercent: xPercent ?? this.xPercent,
+      yPercent: yPercent ?? this.yPercent,
+      isGmOnly: isGmOnly ?? this.isGmOnly,
+      isLocked: isLocked ?? this.isLocked,
+      targetSubMap: targetSubMap ?? this.targetSubMap,
+      subMapId: subMapId ?? this.subMapId,
+    );
+  }
 }
 
 class VttToken {

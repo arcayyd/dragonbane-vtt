@@ -1261,4 +1261,526 @@ const Map<String, SceneConfig> sceneRegistry = {
       ),
     ],
   ),
+  'caverna_oracolo': SceneConfig(
+    mapId: 'caverna_oracolo',
+    defaultBackground: 'assets/images/caverna_oracolo_ingresso.jpg',
+    defaultOverlay: SceneOverlay.none,
+    scenes: [
+      // Scene 0: 1. INGRESSO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_ingresso.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 1. INGRESSO",
+          readAloud:
+              "1. INGRESSO\n"
+              "Un buco oscuro, abbastanza largo da far camminare più persone l’una accanto all’altra, "
+              "si apre nel terreno lasciando fuoriuscire il freddo del sottosuolo.",
+          bodyText:
+              "✦ Altare Primitivo: Piccole ciotole di legno piene di frutta e di carne secca sono state allineate "
+              "su una roccia appena oltre l’ingresso: piccole offerte degli abitanti della zona per soddisfare l’Oracolo. "
+              "Di tanto in tanto, il ragno matriarca Saak’shal emerge dalla sua tana e in cambio risponde alle domande.\n\n"
+              "✦ Tracce Insanguinate: Se i personaggi esaminano il terreno o tirano su LOCALIZZARE nella caverna, "
+              "trovano diverse tracce di sangue nella galleria, appartenenti sia ad animali che a umanoidi.\n\n"
+              "✦ NORD: Un’apertura naturale nella parete rocciosa conduce alla Galleria della Caverna (#2).",
+        ),
+        directions: [
+          DirectionButtonData(
+            label: "Vai a Nord: Galleria della Caverna (#2)",
+            targetSceneIndex: 1,
+            icon: Icons.arrow_upward,
+          ),
+        ],
+      ),
+      // Scene 1: 2. GALLERIA DELLA CAVERNA
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_galleria.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 2. GALLERIA DELLA CAVERNA",
+          readAloud:
+              "2. GALLERIA DELLA CAVERNA\n"
+              "La galleria prosegue profonda nella roccia e si inclina ripidamente verso il basso. "
+              "È fredda, umida e completamente buia. Le pareti gocciolano di umidità e c’è un odore stantio di alghe.",
+          bodyText:
+              "✦ Evento Casuale: Tira un D10 sulla tabella in alto per ogni intervallo completo passato in una galleria.\n\n"
+              "✦ NORD, SUD: Strette aperture verso un Cunicolo Stretto (#3).",
+        ),
+        directions: [
+          DirectionButtonData(
+            label: "Vai a Sud: Ingresso (#1)",
+            targetSceneIndex: 0,
+            icon: Icons.arrow_downward,
+          ),
+          DirectionButtonData(
+            label: "Vai avanti: Cunicolo Stretto (#3)",
+            targetSceneIndex: 2,
+            icon: Icons.arrow_forward,
+          ),
+        ],
+        gmActions: [
+          DirectionButtonData(
+            label: "Tira evento casuale",
+            targetSceneIndex: 1,
+            icon: Icons.casino,
+          ),
+        ],
+      ),
+      // Scene 2: 3. CUNICOLO STRETTO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_cunicolo.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 3. CUNICOLO STRETTO",
+          readAloud:
+              "3. CUNICOLO STRETTO\n"
+              "Questo passaggio è così stretto che dovrete arrampicarvi e strisciare per proseguire oltre. "
+              "La galleria sembra continuare all’infinito nell’oscurità.",
+          bodyText:
+              "✦ Cunicolo Stretto: Passare nella galleria richiede un tiro di ACROBAZIA. Un personaggio che abbandona "
+              "tutti i suoi oggetti (eccetto le armi che ha in mano) ottiene un favore al tiro. Se fallisce, rimane "
+              "incastrato e subisce una condizione a sua scelta. È possibile eseguire un tiro di ACROBAZIA a ogni "
+              "intervallo. Gli altri possono aiutare.\n\n"
+              "✦ Evento Casuale: Tira un D10 sulla tabella in alto per ogni intervallo completo passato in una galleria angusta.",
+        ),
+        directions: [
+          DirectionButtonData(
+            label: "Vai indietro: Galleria della Caverna (#2)",
+            targetSceneIndex: 1,
+            icon: Icons.arrow_back,
+          ),
+        ],
+        gmActions: [
+          DirectionButtonData(
+            label: "Attraversa cunicolo",
+            targetSceneIndex: 3,
+            icon: Icons.arrow_forward,
+          ),
+          DirectionButtonData(
+            label: "Tira evento casuale",
+            targetSceneIndex: 2,
+            icon: Icons.casino,
+          ),
+        ],
+      ),
+      // Scene 3: 4. DIRAMAZIONE
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_diramazione.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 4. DIRAMAZIONE",
+          readAloud:
+              "4. DIRAMAZIONE\n"
+              "La galleria si apre in uno spazio più ampio da cui si dividono due sentieri. "
+              "Una figura scura giace a terra. In direzione Nord/Est si sente forte rumore di acqua corrente.",
+          bodyText:
+              "✦ Orco Morto: La figura è il cadavere di un orco massacrato, che è stato divorato dalla progenie di Saak’shal. "
+              "I suoi arti sono stati staccati e, in certi punti, le ossa sono state ripulite.\n\n"
+              "✦ Il Marchio di Maladûk: Se i personaggi perquisiscono il corpo o tirano su LOCALIZZARE, trovano ricchezze "
+              "pari a un tesoro e dei pezzi di armatura con il marchio di Maladûk (pag. 8).\n\n"
+              "✦ Evento Casuale: Tira un D10 sulla tabella in alto per ogni intervallo completo passato qui.",
+        ),
+        directions: [
+          DirectionButtonData(
+            label: "Vai a Ovest: Galleria della Caverna (#2)",
+            targetSceneIndex: 1,
+            icon: Icons.west,
+          ),
+        ],
+        gmActions: [
+          DirectionButtonData(
+            label: "Torna indietro",
+            targetSceneIndex: 2,
+            icon: Icons.arrow_back,
+          ),
+          DirectionButtonData(
+            label: "Vai a Nord/Est: Fiume Sotterraneo (#5)",
+            targetSceneIndex: 4,
+            icon: Icons.north_east,
+          ),
+          DirectionButtonData(
+            label: "Tira evento casuale",
+            targetSceneIndex: 3,
+            icon: Icons.casino,
+          ),
+        ],
+      ),
+      // Scene 4: 5. FIUME SOTTERRANEO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_fiume.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 5. FIUME SOTTERRANEO",
+          readAloud:
+              "5. FIUME SOTTERRANEO\n"
+              "La galleria è attraversata da acque scure e impetuose che spariscono nel buio verso est. "
+              "Il passaggio continua dall’altro lato del fiume, che è largo circa quattro metri.",
+          bodyText:
+              "✦ Traversata Pericolosa: La corrente del fiume è forte e l’acqua gelata (SOPRAVVIVENZA per resistere al freddo). "
+              "Attraversarlo a nuoto richiede un tiro di NUOTARE con un castigo. Chi fallisce viene trascinato fino al "
+              "Lago Sotterraneo (#6) e deve eseguire un altro tiro di NUOTARE per non annegare. I personaggi possono tentare "
+              "di saltare oltre il fiume (Manuale Base, pag. 43), usare la magia o attraversarlo in altri modi. "
+              "Fai in modo di premiare l’ingegno dei giocatori.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai indietro: Diramazione (#4)",
+            targetSceneIndex: 3,
+            icon: Icons.arrow_back,
+          ),
+          DirectionButtonData(
+            label: "Trascinati dalla corrente",
+            targetSceneIndex: 5,
+            icon: Icons.water,
+          ),
+          DirectionButtonData(
+            label: "A Nord del Fiume",
+            targetSceneIndex: 13,
+            icon: Icons.north,
+          ),
+        ],
+      ),
+      // Scene 5: 6. LAGO SOTTERRANEO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_lago.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 6. LAGO SOTTERRANEO",
+          readAloud:
+              "6. LAGO SOTTERRANEO\n"
+              "Un lago sotterraneo si estende come un freddo specchio nero. "
+              "L’oscurità rende difficile capire dove finisca la caverna e inizi il lago.",
+          bodyText:
+              "✦ L’Anguilla Bestiale: Qualcosa è in agguato sotto la superficie. Un serpente marino affamato abita in questo "
+              "lago e attacca chiunque entri in acqua. Un personaggio che osserva il lago per un po’ può tirare su "
+              "CONSAPEVOLEZZA per notare dei movimenti nell’acqua.\n\n"
+              "✦ Rocce Scivolose: La riva del lago è buia e scivolosa. Se un personaggio vuole superare il lago senza bagnarsi, "
+              "deve tirare su ACROBAZIA (non è un’azione) per evitare di caderci dentro. Lo stesso vale per chi prova a "
+              "uscire dall’acqua. È possibile un solo tentativo per round.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai indietro: Fiume Sotterraneo (#5)",
+            targetSceneIndex: 4,
+            icon: Icons.arrow_back,
+          ),
+          DirectionButtonData(
+            label: "Riemergi",
+            targetSceneIndex: 6,
+            icon: Icons.arrow_upward,
+          ),
+        ],
+      ),
+      // Scene 6: 7. CAVERNA DELLE RELIQUIE
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_reliquie.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 7. CAVERNA DELLE RELIQUIE",
+          readAloud:
+              "7. CAVERNA DELLE RELIQUIE\n"
+              "Lungo le pareti della caverna giacciono vecchie spade e armature ricoperte di polvere e sporco. "
+              "Ossa ingiallite e teschi sono sparsi qua e là.",
+          bodyText:
+              "✦ Le Armi: Buona parte dell’attrezzatura non può essere riparata, ma i personaggi possono trovare una spada, "
+              "un flagello, una cotta di maglia e una celata che sono ancora in condizioni decenti. Superare un tiro di "
+              "MITI E LEGGENDE rivela che sono antiche reliquie, risalenti probabilmente all’impero draconico di Eledain.\n\n"
+              "✦ Tesori: Se i personaggi frugano nella caverna e superano un tiro di LOCALIZZARE, trovano ricchezze pari "
+              "a un tesoro tra lo sporco del terreno.\n\n"
+              "✦ Nota GM (Perlustrare): Se il tiro di perlustrazione nella caverna è molto alto, scorgono tra i resti "
+              "una maschera come quella dell’uomo mascherato incontrato nella foresta.\n\n"
+              "✦ Evento Casuale: Tira un D10 sulla tabella di pag. 61 per ogni intervallo completo passato qui.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai indietro: Fiume Sotterraneo (#5)",
+            targetSceneIndex: 4,
+            icon: Icons.arrow_back,
+          ),
+          DirectionButtonData(
+            label: "Vai a Sud: Lago Sotterraneo (#6)",
+            targetSceneIndex: 5,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "Vai a Ovest: Tana dei Ragnetti (#8)",
+            targetSceneIndex: 9,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "Vai a Est",
+            targetSceneIndex: 7,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "Tira evento casuale",
+            targetSceneIndex: 6,
+            icon: Icons.casino,
+          ),
+        ],
+      ),
+      // Scene 7: CUNICOLO STRETTO (EST -> FORTEZZA)
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_cunicolo.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - CUNICOLO STRETTO (EST)",
+          readAloud:
+              "3. CUNICOLO STRETTO\n"
+              "Questo passaggio è così stretto che dovrete arrampicarvi e strisciare per proseguire oltre. "
+              "La galleria sembra continuare all’infinito nell’oscurità.",
+          bodyText:
+              "✦ Cunicolo Stretto: Passare nella galleria richiede un tiro di ACROBAZIA. Un personaggio che abbandona "
+              "tutti i suoi oggetti (eccetto le armi che ha in mano) ottiene un favore al tiro. Se fallisce, rimane "
+              "incastrato e subisce una condizione a sua scelta. È possibile eseguire un tiro di ACROBAZIA a ogni "
+              "intervallo. Gli altri possono aiutare.\n\n"
+              "✦ Evento Casuale: Tira un D10 sulla tabella in alto per ogni intervallo completo passato in una galleria angusta.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai a Ovest: Caverna delle Reliquie (#7)",
+            targetSceneIndex: 6,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "Alla Fortezza",
+            targetSceneIndex: 8,
+            icon: Icons.fort,
+          ),
+        ],
+      ),
+      // Scene 8: 12. FORTEZZA
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_fortezza.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 12. FORTEZZA",
+          readAloud:
+              "12. FORTEZZA\n"
+              "Il passaggio diventa una ripida scalinata scavata in una stretta galleria che sale velocemente. Dopo pochi minuti "
+              "di faticosa salita, la galleria si apre rivelando una piccola fortezza con un’ampia vista sulla Foresta di Ferro. "
+              "Dai posti di vedetta dall’altro lato di un muro, si sentono diversi grugniti orcheschi.",
+          bodyText:
+              "✦ La Fortezza: Superare un tiro di MITI E LEGGENDE rivela che l’avamposto risale all’antico impero draconico.\n\n"
+              "✦ Agra e gli Orchi: La guerriera Agra e il suo gruppo di orchi (tanti quanti i personaggi) sono stati qualche "
+              "giorno nella Foresta di Ferro a cercare i pezzi della statuetta per la loro capoguerra Maladûk. Sono poi "
+              "giunti alla fortezza e hanno mandato qualche esploratore nella caverna, ma nessuno di loro ha fatto ritorno. "
+              "Ora stanno decidendo la mossa successiva. Agra reagisce violentemente se individua i personaggi, ma ci si può "
+              "ragionare (PERSUADERE o IMBROGLIARE). Se i personaggi sono alleati con Maladûk e riescono a convincere Agra "
+              "di questo, sarà felice di collaborare.\n\n"
+              "✦ Nessuna Campagna? Se state giocando La Caverna dell’Oracolo separatamente dalla campagna Il Segreto "
+              "dell’Imperatore Drago, Agra è alla ricerca dei tesori nascosti della caverna.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai a Sud: Foresta di Ferro",
+            targetSceneIndex: 8,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "Vai a Ovest: Ponte Intrecciato (#11)",
+            targetSceneIndex: 12,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "Vai indietro: Cunicolo Stretto (Est)",
+            targetSceneIndex: 7,
+            icon: Icons.arrow_back,
+          ),
+        ],
+      ),
+      // Scene 9: 8. TANA DEI RAGNETTI
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_ragnetti.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 8. TANA DEI RAGNETTI",
+          readAloud:
+              "8. TANA DEI RAGNETTI\n"
+              "La galleria si apre in una grotta angusta dove pareti, terreno e soffitto sono ricoperti da spesse ragnatele bianche. "
+              "Improvvisamente, un ammasso di ragni fuoriesce da ogni angolo e fessura della stanza: i più piccoli sono della taglia "
+              "di un pugno, mentre i più grandi di quella di un gatto ben nutrito.",
+          bodyText:
+              "✦ I Piccoli di Saak’shal: In questa tana abitano i figli più giovani della vecchia matriarca Saak’shal, uno sciame "
+              "di ragnetti (per le statistiche, vedi pag. 64) che attacca immediatamente.\n\n"
+              "✦ Reliquie: Se i personaggi rovistano nella caverna e superano un tiro di LOCALIZZARE, trovano ricchezze pari a "
+              "un tesoro tra lo sporco del terreno.\n\n"
+              "✦ Evento Casuale: Tira un D10 sulla tabella di pag. 61 per ogni intervallo completo passato qui.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai a Nord: Nido della Progenie (#9)",
+            targetSceneIndex: 10,
+            icon: Icons.north,
+          ),
+          DirectionButtonData(
+            label: "Vai a Est: Caverna delle Reliquie (#7)",
+            targetSceneIndex: 6,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "Vai a Sud: Fiume Sotterraneo (#5)",
+            targetSceneIndex: 4,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "Vai a Ovest: Cunicolo Stretto (#3)",
+            targetSceneIndex: 2,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "Tira evento casuale",
+            targetSceneIndex: 9,
+            icon: Icons.casino,
+          ),
+        ],
+      ),
+      // Scene 10: 9. NIDO DELLA PROGENIE
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_progenie.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 9. NIDO DELLA PROGENIE",
+          readAloud:
+              "9. NIDO DELLA PROGENIE\n"
+              "Appesa all’umido soffitto della caverna, c’è una mezza dozzina di bozzoli di ragnatele "
+              "della taglia di un umano adulto.",
+          bodyText:
+              "✦ La Progenie del Ragno Matriarca: In questo nido abitano dei ragni giganti (Manuale Base, pag. 96), "
+              "i figli più anziani di Saak’shal. Sono la metà dei personaggi, arrotondata per eccesso. In agguato nelle "
+              "buie fessure, attendono che i personaggi inizino a esplorare la stanza prima di tendere loro un’imboscata "
+              "(Manuale Base, pag. 43). Il gruppo subisce un castigo ai tiri di CONSAPEVOLEZZA.\n\n"
+              "✦ Bozzoli: La progenie di Saak’shal ha raccolto umani e orchi morti in spessi bozzoli di ragnatele per "
+              "mangiarli più tardi. Superare un tiro di GUARIRE rivela che i corpi non hanno ferite visibili perché le "
+              "vittime sono morte per il veleno delle bestie. I personaggi che esaminano i corpi possono trovare ricchezze "
+              "pari a un tesoro.\n\n"
+              "✦ Il Brigante Sopravvissuto: Improvvisamente, uno dei corpi nei bozzoli si sveglia e urla in preda al "
+              "terrore. Tutti i personaggi devono tirare su VOL per resistere alla paura. Il “cadavere” è vivo ed è uno "
+              "dei briganti che hanno rapito Roric. Implora il gruppo di liberarlo. “Vi prego, prima che tornino! Farò "
+              "di tutto! Non lasciatemi qui!” Se il bandito viene liberato, infrangerà ogni promessa fatta e scapperà "
+              "alla prima occasione. Se gli viene fatta pressione, ammetterà di aver partecipato al rapimento del bambino, "
+              "ma dirà che non era una sua idea.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai a Sud: Tana dei Ragnetti (#8)",
+            targetSceneIndex: 9,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "Vai a Ovest: Nido del Ragno Matriarca (#10)",
+            targetSceneIndex: 11,
+            icon: Icons.west,
+          ),
+        ],
+      ),
+      // Scene 11: 10. NIDO DEL RAGNO MATRIARCA
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_matriarca.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 10. NIDO DEL RAGNO MATRIARCA",
+          readAloud:
+              "10. NIDO DEL RAGNO MATRIARCA\n"
+              "Una luce fioca illumina appena quella che sembra essere un’ampia grotta. La parete più lontana è ricoperta di "
+              "ragnatele dalle quali pende un piccolo bozzolo. Notate la sagoma di qualcosa di molto grande che si muove fra le "
+              "ombre, quando una voce flebile parla nella vostra testa, come se vi stesse sussurrando in entrambe le orecchie. "
+              "“Piccole creature... Perché avete invaso la nostra dimora?”\n"
+              "Dall’abisso emerge un orribile ragno, grande quanto due cavalli grassi e con altrettante zampe. Il ragno "
+              "si appoggia con le zampe alle pareti mentre incombe sopra di voi.",
+          bodyText:
+              "✦ Saak’shal: L’antica matriarca vive in queste grotte sotto la Foresta di Ferro da molto prima che gli umani "
+              "arrivassero nella Valle Nebbiosa. Dopo aver realizzato che i personaggi devono essere abili per essere giunti "
+              "fino a lei, vuole sapere chi siano e cosa ci facciano lì. Saak’shal può leggere i loro pensieri e ringhia se "
+              "mentono. Non vuole combattere, ma si difenderà con ferocia se verrà attaccata.\n\n"
+              "✦ Roric: Il bambino, terrorizzato, è appeso nel bozzolo dietro la matriarca, tenuto da parte come delizioso "
+              "spuntino. È possibile SGATTAIOLARE fino a lui se Saak’shal viene distratta, ma il ragno reagisce violentemente "
+              "se se ne accorge.\n\n"
+              "✦ Negoziazione: Se i personaggi spiegano che stanno cercando il piccolo Roric e/o un pezzo della statuetta "
+              "draconica, Saak’shal offre loro un accordo: otterranno ciò che vogliono se prima uccideranno un gruppo di "
+              "orchi che si è insediato in un’altra parte della caverna (luogo #12, la Fortezza). Manterrà la promessa se la "
+              "missione verrà portata a termine.\n\n"
+              "✦ Leggende: Saak’shal conosce tutto ciò che c’è da sapere sulla Valle Nebbiosa. Può raccontare la leggenda "
+              "di Um-Durman (pag. 9) e anche dei pettegolezzi sui luoghi d’avventura (pag. 17).\n\n"
+              "✦ Il Tesoro di Saak’shal: In fondo alla caverna ci sono numerosi tesori che Saak’shal ha ammassato nel corso "
+              "degli anni. L’intera ricchezza equivale a sei tesori, ma non può essere ottenuta senza prima uccidere l’antico ragno.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Rivela Matriarca",
+            targetSceneIndex: 11,
+            icon: Icons.visibility,
+          ),
+          DirectionButtonData(
+            label: "Mostra profezie",
+            targetSceneIndex: 11,
+            icon: Icons.auto_awesome,
+          ),
+          DirectionButtonData(
+            label: "Vai a Est: Ponte Intrecciato (#11)",
+            targetSceneIndex: 12,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "Vai a Sud: Nido della Progenie (#9)",
+            targetSceneIndex: 10,
+            icon: Icons.south,
+          ),
+        ],
+      ),
+      // Scene 12: 11. PONTE INTRECCIATO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_ponte.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 11. PONTE INTRECCIATO",
+          readAloud:
+              "11. PONTE INTRECCIATO\n"
+              "La galleria cede il posto a un pozzo oscuro che sembra senza fondo. "
+              "Spesse ragnatele formano un ponte verso l’altro lato, dove un cunicolo sparisce dentro la montagna.",
+          bodyText:
+              "✦ Il Ponte di Ragnatele: Il ponte di ragnatele dondola sotto il peso dei personaggi. Descrivi come le spesse "
+              "reti appiccicose siano tutto ciò che li separa dal vuoto sottostante. Le ragnatele sono resistenti e non cedono, "
+              "ma muoversi sopra di esse è difficile e richiede di superare un tiro di ACROBAZIA. Chi fallisce, scivola "
+              "nell’abisso, ma può salvarsi superando un tiro di SFUGGIRE. Ogni personaggio sul ponte può tentare di afferrare "
+              "una persona che sta cadendo con un tiro ACROBAZIA, ma solo una volta. Se tutti i tiri falliscono, la vittima "
+              "cade per 12 metri fino a un lago sotterraneo e subisce 3D6 danni da caduta.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai a Est: La Fortezza (#12)",
+            targetSceneIndex: 8,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "Vai a Ovest: Nido del Ragno Matriarca (#10)",
+            targetSceneIndex: 11,
+            icon: Icons.west,
+          ),
+        ],
+      ),
+      // Scene 13: 2. GALLERIA DELLA CAVERNA (Sponda Nord del Fiume -> Caverna delle Reliquie)
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_galleria.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - 2. GALLERIA DELLA CAVERNA (SPONDA NORD)",
+          readAloud:
+              "2. GALLERIA DELLA CAVERNA\n"
+              "La galleria prosegue profonda nella roccia e si inclina ripidamente verso il basso. "
+              "È fredda, umida e completamente buia. Le pareti gocciolano di umidità e c’è un odore stantio di alghe.",
+          bodyText:
+              "✦ Evento Casuale: Tira un D10 sulla tabella in alto per ogni intervallo completo passato in una galleria.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Vai indietro: Fiume Sotterraneo (#5)",
+            targetSceneIndex: 4,
+            icon: Icons.arrow_back,
+          ),
+          DirectionButtonData(
+            label: "Vai avanti: Caverna delle Reliquie (#7)",
+            targetSceneIndex: 6,
+            icon: Icons.arrow_forward,
+          ),
+        ],
+      ),
+      // Scene 14: MAPPA COMPLETA DELLA CAVERNA DELL'ORACOLO
+      SceneData(
+        backgroundAsset: 'assets/images/caverna_oracolo_mappa.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "CAVERNA DELL'ORACOLO - MAPPA COMPLETA",
+          readAloud: "Mappa completa della Caverna dell'Oracolo (zone 1–12).",
+          bodyText:
+              "Usa il pulsante in basso a sinistra 'TORNA ALLA SCENA' per tornare esattamente alla stanza in cui ti trovavi.",
+        ),
+      ),
+    ],
+  ),
 };

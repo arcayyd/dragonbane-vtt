@@ -19,6 +19,7 @@ import '../scenes/scene_registry.dart';
 import '../scenes/scene_models.dart';
 
 class SubMapView extends StatefulWidget {
+  static int lastCavernaSceneIndex = 0;
   final String subMapId;
 
   const SubMapView({super.key, required this.subMapId});
@@ -33,6 +34,7 @@ class _SubMapViewState extends State<SubMapView> {
   late TransformationController _transformationController;
   final Set<String> _locallyClosedHandouts = {};
   final Map<String, Offset> _npcHandoutOffsets = {};
+  final Map<String, Offset> _cavernaPinDragDeltas = {};
   bool _wasHandoutShowing = true;
 
   @override
@@ -87,6 +89,7 @@ class _SubMapViewState extends State<SubMapView> {
       case 'orlo_troll': return "Troll nel Fienile";
       case 'orlo_torre': return syncService.isGm ? "Torre di Zirazzia" : "Torre Antica";
       case 'guglia_troll': return "Guglia del Troll";
+      case 'caverna_oracolo': return "Caverna dell'Oracolo";
       case 'cultisti_impiccati': return "Cultisti Impiccati";
       case 'cavaliere_drago': return "Cavaliere del Drago";
       case 'foresta': return "Foresta";
@@ -1496,7 +1499,12 @@ class _SubMapViewState extends State<SubMapView> {
 
     if (showHandout) {
       final effectiveOverlay = currentScene?.overlay ?? sceneConfig!.defaultOverlay;
-      final backgroundAsset = currentScene?.backgroundAsset ?? sceneConfig!.defaultBackground;
+      final bool isMatriarcaRevealed = widget.subMapId == 'caverna_oracolo' &&
+          sceneIndex == 11 &&
+          room.revealedHandouts['reveal_matriarca'] == 1;
+      final backgroundAsset = isMatriarcaRevealed
+          ? 'assets/images/caverna_oracolo_matriarca_rivelata.jpg'
+          : (currentScene?.backgroundAsset ?? sceneConfig!.defaultBackground);
 
       final handoutPane = Container(
         color: const Color(0xff0b0908),
@@ -1504,7 +1512,10 @@ class _SubMapViewState extends State<SubMapView> {
           fit: StackFit.expand,
           children: [
             // Background image (from registry)
-            Image.asset(backgroundAsset, fit: BoxFit.cover),
+            if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14)
+              _buildCavernaInteractiveMap(context, backgroundAsset, room, syncService)
+            else
+              Image.asset(backgroundAsset, fit: BoxFit.cover),
 
             // Animated overlay (from registry)
             Positioned.fill(
@@ -1555,7 +1566,16 @@ class _SubMapViewState extends State<SubMapView> {
                 (currentScene.directions.isNotEmpty || (syncService.isGm && currentScene.gmActions.isNotEmpty)))
               directionalSceneControls(
                 directions: currentScene.directions,
-                gmActions: currentScene.gmActions,
+                gmActions: currentScene.gmActions.map((a) {
+                  if (a.label == "Rivela Matriarca" && isMatriarcaRevealed) {
+                    return DirectionButtonData(
+                      label: "Nascondi Matriarca",
+                      targetSceneIndex: a.targetSceneIndex,
+                      icon: Icons.visibility_off,
+                    );
+                  }
+                  return a;
+                }).toList(),
                 isGm: syncService.isGm,
                 onSelectDirection: (targetIndex, {actionLabel}) {
                   if (syncService.isGm) {
@@ -1577,6 +1597,18 @@ class _SubMapViewState extends State<SubMapView> {
                       } else {
                         syncService.revealHandout('show_ambrosius_handout');
                       }
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("matriarca")) {
+                      if (room.revealedHandouts['reveal_matriarca'] == 1) {
+                        syncService.hideHandout('reveal_matriarca');
+                      } else {
+                        syncService.revealHandout('reveal_matriarca');
+                      }
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("profezie")) {
+                      _showProfezieOracoloDialog(context);
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("foresta di ferro")) {
+                      syncService.changeActiveMap('foresta');
+                    } else if (actionLabel != null && actionLabel.toLowerCase().contains("evento casuale")) {
+                      _showCavernaEventoCasualeDialog(context);
                     } else {
                       syncService.changeActiveMap(widget.subMapId, sceneIndex: targetIndex);
                     }
@@ -1587,12 +1619,50 @@ class _SubMapViewState extends State<SubMapView> {
                   }
                 },
               )
-            else if (syncService.isGm)
+            else if (syncService.isGm && !(widget.subMapId == 'caverna_oracolo' && sceneIndex == 14))
               gmSceneControls(
                 sceneIndex: sceneIndex,
                 onPrev: () => syncService.hideHandout(widget.subMapId),
                 onNext: () => syncService.revealHandout(widget.subMapId),
                 hasNext: sceneIndex < maxSceneIndex,
+              ),
+
+            if (syncService.isGm && widget.subMapId == 'caverna_oracolo')
+              Positioned(
+                bottom: 16,
+                left: 16,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    if (sceneIndex == 14) {
+                      syncService.changeActiveMap('caverna_oracolo', sceneIndex: SubMapView.lastCavernaSceneIndex);
+                    } else {
+                      SubMapView.lastCavernaSceneIndex = sceneIndex;
+                      syncService.changeActiveMap('caverna_oracolo', sceneIndex: 14);
+                    }
+                  },
+                  icon: Icon(
+                    sceneIndex == 14 ? Icons.arrow_back : Icons.map,
+                    size: 16,
+                    color: VttTheme.accent,
+                  ),
+                  label: Text(
+                    sceneIndex == 14 ? "TORNA ALLA SCENA" : "VAI ALLA MAPPA",
+                    style: GoogleFonts.cinzel(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xff1e1814).withOpacity(0.92),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: const BorderSide(color: VttTheme.accent, width: 1.5),
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
@@ -1646,9 +1716,19 @@ class _SubMapViewState extends State<SubMapView> {
         leading: (syncService.isGm && widget.subMapId != 'villaggio_orlo' && widget.subMapId != 'overworld')
             ? IconButton(
                 icon: const Icon(Icons.arrow_back, color: VttTheme.accent),
-                tooltip: "Torna alla Mappa del Villaggio",
+                tooltip: (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14)
+                    ? "Torna alla Scena Precedente"
+                    : (widget.subMapId.startsWith('orlo_') || widget.subMapId.startsWith('locanda_tre_cervi'))
+                        ? "Torna alla Mappa del Villaggio"
+                        : "Torna alla Mappa della Valle",
                 onPressed: () {
-                  syncService.changeActiveMap('villaggio_orlo', sceneIndex: 2);
+                  if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) {
+                    syncService.changeActiveMap('caverna_oracolo', sceneIndex: SubMapView.lastCavernaSceneIndex);
+                  } else if (widget.subMapId.startsWith('orlo_') || widget.subMapId.startsWith('locanda_tre_cervi')) {
+                    syncService.changeActiveMap('villaggio_orlo', sceneIndex: 2);
+                  } else {
+                    syncService.changeActiveMap('overworld');
+                  }
                 },
               )
             : null,
@@ -1690,7 +1770,11 @@ class _SubMapViewState extends State<SubMapView> {
                   ),
                 ),
                 onPressed: () {
-                  syncService.hideHandout(widget.subMapId);
+                  if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) {
+                    syncService.changeActiveMap('caverna_oracolo', sceneIndex: SubMapView.lastCavernaSceneIndex);
+                  } else {
+                    syncService.hideHandout(widget.subMapId);
+                  }
                 },
               ),
             if (sceneIndex < maxSceneIndex)
@@ -1709,7 +1793,7 @@ class _SubMapViewState extends State<SubMapView> {
                   syncService.revealHandout(widget.subMapId);
                 },
               ),
-            if (sceneIndex >= 3)
+            if ((widget.subMapId == 'sentiero_iniziale' && sceneIndex >= 3) || widget.subMapId == 'caverna_oracolo')
               TextButton.icon(
                 icon: Icon(
                   Icons.psychology,
@@ -1739,7 +1823,7 @@ class _SubMapViewState extends State<SubMapView> {
                   }
                 },
               ),
-            if (sceneIndex >= 6)
+            if (widget.subMapId == 'sentiero_iniziale' && sceneIndex >= 6)
               TextButton.icon(
                 icon: Icon(
                   Icons.pets,
@@ -1772,7 +1856,7 @@ class _SubMapViewState extends State<SubMapView> {
             TextButton.icon(
               icon: const Icon(Icons.download, color: VttTheme.accent, size: 16),
               label: Text(
-                "ESPORTA MOSTRI",
+                "ESPORTA TOKEN",
                 style: GoogleFonts.cinzel(
                   color: VttTheme.accent,
                   fontSize: 11,
@@ -1864,10 +1948,11 @@ class _SubMapViewState extends State<SubMapView> {
                   _showEditPinsJsonDialog(context, room, syncService, widget.subMapId);
                 },
               ),
-            TextButton.icon(
-              icon: const Icon(Icons.restart_alt, color: VttTheme.accent, size: 16),
-              label: Text(
-                "RIPRISTINA MAPPA",
+            if (widget.subMapId == 'sentiero_iniziale')
+              TextButton.icon(
+                icon: const Icon(Icons.restart_alt, color: VttTheme.accent, size: 16),
+                label: Text(
+                  "RIPRISTINA MAPPA",
                 style: GoogleFonts.cinzel(
                   color: VttTheme.accent,
                   fontSize: 11,
@@ -2794,6 +2879,473 @@ class _SubMapViewState extends State<SubMapView> {
           ],
         );
       },
+    );
+  }
+
+  (String, String) _getCavernaEventoText(int roll) {
+    if (roll <= 5) {
+      return ("Non accade nulla.", "Nessun evento particolare in questo intervallo.");
+    }
+    switch (roll) {
+      case 6:
+        return (
+          "Rumore di Graffi.",
+          "I personaggi sentono un rumore raschiante che rimbomba nelle gallerie. "
+          "Se provano a rintracciarlo, scoprono che proviene da piccoli passaggi e cavità nei quali non possono entrare."
+        );
+      case 7:
+        return (
+          "Caduta Massi.",
+          "Rocce e terra crollano dal soffitto. Un personaggio deve superare un tiro di SFUGGIRE o subire 2D6 danni contundenti."
+        );
+      case 8:
+        return (
+          "Fungo Misterioso.",
+          "Sulle pareti della galleria, una muffa scura e puzzolente emette spore tossiche. "
+          "Un personaggio è esposto a un veleno letale di potenza 14."
+        );
+      case 9:
+        return (
+          "Brigante Ferito.",
+          "Improvvisamente, una figura si precipita verso i personaggi, gridando delle \"bestie nell'oscurità\". "
+          "Tutti i personaggi devono tirare su VOL per resistere alla paura. Non è un mostro, bensì uno dei briganti "
+          "che hanno rapito Roric. È riuscito a scappare dai ragni ma è impazzito e attacca i personaggi. È bianco come un "
+          "lenzuolo e li fissa con occhi stralunati. Superare un tiro di PERSUADERE lo fa calmare: racconta dell'attacco "
+          "dei ragni e che Roric si trova più in profondità nella caverna. Ha le statistiche di un bandito tipico "
+          "(Manuale Base, pag. 105), ma ha solo 2 PF rimanenti."
+        );
+      default:
+        return (
+          "Ragnetti.",
+          "Un ammasso di ragni, di dimensioni che variano da un pugno chiuso a un grosso gatto, esce da ogni fenditura e "
+          "attacca subito i personaggi. Sono i piccoli del ragno matriarca. Per le statistiche, vedi pag. 64. "
+          "I ragni spariscono dopo un round di combattimento."
+        );
+    }
+  }
+
+  void _showCavernaEventoCasualeDialog(BuildContext context) {
+    final rng = Random();
+    int displayedRoll = rng.nextInt(10) + 1;
+    bool isRolling = true;
+    bool started = false;
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            Future<void> triggerRoll() async {
+              setDialogState(() {
+                isRolling = true;
+              });
+              for (int i = 0; i < 8; i++) {
+                await Future.delayed(const Duration(milliseconds: 75));
+                if (!ctx.mounted) return;
+                setDialogState(() {
+                  displayedRoll = rng.nextInt(10) + 1;
+                });
+              }
+              if (!ctx.mounted) return;
+              setDialogState(() {
+                displayedRoll = rng.nextInt(10) + 1;
+                isRolling = false;
+              });
+            }
+
+            if (!started) {
+              started = true;
+              Future.microtask(triggerRoll);
+            }
+
+            final (title, description) = _getCavernaEventoText(displayedRoll);
+            final bool isDanger = !isRolling && displayedRoll >= 6;
+
+            return AlertDialog(
+              backgroundColor: const Color(0xff1b1714),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(
+                  color: isDanger ? const Color(0xffd32f2f) : VttTheme.accent,
+                  width: 1.5,
+                ),
+              ),
+              title: Row(
+                children: [
+                  const Icon(Icons.casino, color: VttTheme.accent, size: 22),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      "EVENTO CASUALE (SOLO GM)",
+                      style: GoogleFonts.cinzel(
+                        color: VttTheme.accent,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              content: SizedBox(
+                width: 440,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 84,
+                      height: 84,
+                      decoration: BoxDecoration(
+                        color: isRolling
+                            ? const Color(0xff2d241d)
+                            : (isDanger ? const Color(0xff4a1818) : const Color(0xff212e21)),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: isRolling
+                              ? VttTheme.accent
+                              : (isDanger ? const Color(0xffef5350) : const Color(0xff66bb6a)),
+                          width: 2,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "D10",
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.65),
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                          Text(
+                            "$displayedRoll",
+                            style: GoogleFonts.cinzel(
+                              color: Colors.white,
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (isRolling)
+                      const Text(
+                        "Lancio del dado in corso...",
+                        style: TextStyle(color: VttTheme.textMuted, fontStyle: FontStyle.italic),
+                      )
+                    else
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.35),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white12),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: GoogleFonts.cinzel(
+                                color: isDanger ? const Color(0xffff8a80) : const Color(0xffa5d6a7),
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              description,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13.5,
+                                height: 1.45,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton.icon(
+                  onPressed: isRolling ? null : triggerRoll,
+                  icon: const Icon(Icons.refresh, size: 16, color: VttTheme.accent),
+                  label: const Text("RITIRA D10", style: TextStyle(color: VttTheme.accent)),
+                ),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
+                  child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _showProfezieOracoloDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          backgroundColor: const Color(0xff1b1714),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: VttTheme.accent, width: 1.5),
+          ),
+          title: Row(
+            children: [
+              const Icon(Icons.auto_awesome, color: VttTheme.accent, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  "PROFEZIE DELL'ORACOLO (SOLO GM)",
+                  style: GoogleFonts.cinzel(
+                    color: VttTheme.accent,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          content: SizedBox(
+            width: 480,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "SE CHIEDONO DELLA STATUETTA:",
+                    style: GoogleFonts.cinzel(
+                      color: const Color(0xffdfc48c),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: const Text(
+                      "Quattro denti, un pasto infinito,\n"
+                      "il giorno divora ciò che ha inghiottito.\n\n"
+                      "Brucia il tetto, brucia il pane,\n"
+                      "chi vi muore vi rimane.\n\n"
+                      "Nella torre del traditore\n"
+                      "giace un pezzo dell'Imperatore.\n\n"
+                      "Non c'è domani, non c'è poi.\n"
+                      "Ieri ha fame. Ha fame di voi.",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "SE CHIEDONO DELLA TORRE ITINERANTE:",
+                    style: GoogleFonts.cinzel(
+                      color: const Color(0xffdfc48c),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: const Text(
+                      "Non ha radici, non ha dimora,\n"
+                      "cerca, cerca, e si muove ancora.\n\n"
+                      "Dove ogni voce tace per sempre,\n"
+                      "qualcuno sussurra, qualcuno la sente.\n\n"
+                      "Un bacio di cenere, un letto di brace,\n"
+                      "nel fuoco la torre non trova più pace.\n\n"
+                      "Una foglia che il vento non porta,\n"
+                      "una chiave che attende la porta.",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
+              child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  List<MapNode> _defaultCavernaMapNodes() {
+    return [
+      MapNode(id: 'cav_pin_1', name: '1', description: '1. Ingresso', xPercent: 28.0, yPercent: 86.0, isGmOnly: false, targetSubMap: '0', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_2', name: '2', description: '2. Galleria della Caverna', xPercent: 31.24, yPercent: 70.36, isGmOnly: false, targetSubMap: '1', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_3a', name: '3', description: '3. Cunicolo Stretto (Nord-Ovest)', xPercent: 28.02, yPercent: 43.43, isGmOnly: false, targetSubMap: '2', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_3b', name: '3', description: '3. Cunicolo Stretto (Sud)', xPercent: 44.0, yPercent: 78.5, isGmOnly: false, targetSubMap: '2', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_3c', name: '3', description: '3. Cunicolo Stretto (Est)', xPercent: 64.93, yPercent: 44.52, isGmOnly: false, targetSubMap: '7', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_4', name: '4', description: '4. Diramazione', xPercent: 44.43, yPercent: 68.03, isGmOnly: false, targetSubMap: '3', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_5a', name: '5', description: '5. Fiume Sotterraneo (Ovest)', xPercent: 44.43, yPercent: 56.76, isGmOnly: false, targetSubMap: '4', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_5b', name: '5', description: '5. Fiume Sotterraneo (Est)', xPercent: 51.92, yPercent: 61.99, isGmOnly: false, targetSubMap: '4', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_6', name: '6', description: '6. Lago Sotterraneo', xPercent: 58.42, yPercent: 62.38, isGmOnly: false, targetSubMap: '5', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_7', name: '7', description: '7. Caverna delle Reliquie', xPercent: 59.79, yPercent: 49.15, isGmOnly: false, targetSubMap: '6', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_8', name: '8', description: '8. Tana dei Ragnetti', xPercent: 43.57, yPercent: 46.37, isGmOnly: false, targetSubMap: '9', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_9', name: '9', description: '9. Nido della Progenie', xPercent: 44.57, yPercent: 30.5, isGmOnly: false, targetSubMap: '10', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_10', name: '10', description: '10. Nido del Ragno Matriarca', xPercent: 25.78, yPercent: 18.86, isGmOnly: false, targetSubMap: '11', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_11', name: '11', description: '11. Ponte Intrecciato', xPercent: 58.44, yPercent: 35.01, isGmOnly: false, targetSubMap: '12', subMapId: 'caverna_oracolo_mappa'),
+      MapNode(id: 'cav_pin_12', name: '12', description: '12. Fortezza', xPercent: 76.13, yPercent: 18.23, isGmOnly: false, targetSubMap: '8', subMapId: 'caverna_oracolo_mappa'),
+    ];
+  }
+
+  Widget _buildCavernaInteractiveMap(
+    BuildContext context,
+    String backgroundAsset,
+    GameRoom room,
+    VttSyncService syncService,
+  ) {
+    final existingPins = room.mapNodes.where((n) => n.subMapId == 'caverna_oracolo_mappa').toList();
+    final List<MapNode> pins = existingPins.isNotEmpty ? existingPins : _defaultCavernaMapNodes();
+
+    return InteractiveViewer(
+      minScale: 1.0,
+      maxScale: 4.0,
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: LayoutBuilder(
+            builder: (ctx, constraints) {
+              final w = constraints.maxWidth;
+              final h = constraints.maxHeight;
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(backgroundAsset, fit: BoxFit.fill),
+                  ),
+                  ...pins.map((pin) {
+                    final delta = _cavernaPinDragDeltas[pin.id] ?? Offset.zero;
+                    final left = (pin.xPercent / 100.0) * w + delta.dx;
+                    final top = (pin.yPercent / 100.0) * h + delta.dy;
+                    const double pinSize = 26.0;
+
+                    return Positioned(
+                      left: left - pinSize / 2,
+                      top: top - pinSize / 2,
+                      child: Tooltip(
+                        message: syncService.isGm
+                            ? "${pin.description} (Clicca per aprire, trascina per spostare)"
+                            : pin.description,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (!syncService.isGm) return;
+                            final targetIdx = int.tryParse(pin.targetSubMap);
+                            if (targetIdx != null) {
+                              SubMapView.lastCavernaSceneIndex = targetIdx;
+                              syncService.changeActiveMap('caverna_oracolo', sceneIndex: targetIdx);
+                            }
+                          },
+                          onPanUpdate: syncService.isGm
+                              ? (details) {
+                                  setState(() {
+                                    final current = _cavernaPinDragDeltas[pin.id] ?? Offset.zero;
+                                    _cavernaPinDragDeltas[pin.id] = current + details.delta;
+                                  });
+                                }
+                              : null,
+                          onPanEnd: syncService.isGm
+                              ? (_) {
+                                  final finalDelta = _cavernaPinDragDeltas[pin.id] ?? Offset.zero;
+                                  final newX = ((pin.xPercent / 100.0) * w + finalDelta.dx) / w * 100.0;
+                                  final newY = ((pin.yPercent / 100.0) * h + finalDelta.dy) / h * 100.0;
+                                  final clampedX = newX.clamp(1.0, 99.0);
+                                  final clampedY = newY.clamp(1.0, 99.0);
+
+                                  final otherNodes = room.mapNodes
+                                      .where((n) => n.subMapId != 'caverna_oracolo_mappa')
+                                      .toList();
+                                  final updatedPins = pins.map((p) {
+                                    if (p.id == pin.id) {
+                                      return p.copyWith(xPercent: clampedX, yPercent: clampedY);
+                                    }
+                                    return p;
+                                  }).toList();
+
+                                  setState(() {
+                                    _cavernaPinDragDeltas.remove(pin.id);
+                                  });
+                                  syncService.updateMapNodes([...otherNodes, ...updatedPins]);
+                                }
+                              : null,
+                          child: Container(
+                            width: pinSize,
+                            height: pinSize,
+                            decoration: BoxDecoration(
+                              color: const Color(0xff135d52),
+                              shape: BoxShape.circle,
+                              border: Border.all(color: const Color(0xffdfc48c), width: 1.8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.75),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              pin.name,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }

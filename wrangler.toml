@@ -1,0 +1,6 @@
+name = "dragonbane-vtt"
+compatibility_date = "2024-05-02"
+
+[[kv_namespaces]]
+binding = "ROOMS_KV"
+id = "ROOMS_KV"

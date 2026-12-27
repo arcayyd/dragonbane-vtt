@@ -183,18 +183,50 @@ Dopo il build, se i pin non sono sui numeri giusti della mappa:
 ## Build & run
 
 ```powershell
-# Build (must rename native folders first):
-Rename-Item "_android" "android"; Rename-Item "_ios" "ios"
-C:\Users\eleon\.puro\envs\stable\flutter\bin\flutter.bat build web --release
-# After build, rename back:
-Rename-Item "android" "_android"; Rename-Item "ios" "_ios"
+# Assicurati che Flutter e MinGit siano nel PATH:
+$env:PATH = "C:\Users\eleon\dev\flutter\bin;C:\Users\eleon\dev\mingit\cmd;$env:PATH"
 
-# Delete service worker to force browser refresh:
-Remove-Item "build\web\flutter_service_worker.js" -ErrorAction SilentlyContinue
+# Build web (pubspec.yaml include già intere directory assets/images/, assets/maps/, assets/submaps/, assets/data/):
+flutter build web
 
-# Serve locally:
-python -m http.server 8080 --directory build\web
+# Serve locally (multi-thread dual-stack IPv4+IPv6 con API /api/room/[code] persistita in sessions/):
+python serve.py
 ```
+
+---
+
+## 🏰 Workflow Avanzato per Dungeon Multi-Stanza + Mappa Interattiva (Modello Caverna dell'Oracolo)
+
+Quando si costruisce un nuovo dungeon con più stanze e una mappa tattica dedicata (come `caverna_oracolo`), seguire questo schema standard:
+
+### 1. Registrazione Scene & Navigazione Segreta GM (`scene_registry.dart` + `mock_sync.dart`)
+- Registrare il dungeon in `sceneRegistry` con `mapId: '<dungeon_id>'` e aggiornare `_sceneMaxIndex['<dungeon_id>'] = scenes.length - 1` in `mock_sync.dart`.
+- Aggiungere `case '<dungeon_id>': return "Nome Dungeon";` in `_getSubMapName` (`sub_map_view.dart`).
+- **Testo segreto GM**: usare `readAloud` per il titolo/descrizione iniziale della stanza e `bodyText` per i punti elenco `✦` segreti del GM.
+- **Pulsanti visibili SOLO al GM** (viola, invisibili ai giocatori): inserirli sempre in `gmActions: [DirectionButtonData(...)]` invece che in `directions`.
+- **Azioni speciali GM** (intercettate in `onSelectDirection` di `sub_map_view.dart`):
+  - **Tiro Evento Casuale (D10)**: `DirectionButtonData(label: "Tira evento casuale", targetSceneIndex: currentIdx, icon: Icons.casino)` -> apre un `AlertDialog` animato locale al GM con la tabella dell'area.
+  - **Toggle Sfondo Sincronizzato** (es. `"Rivela Matriarca"` / `"Nascondi Matriarca"`): usa `room.revealedHandouts['<key>'] == 1` con `revealHandout` / `hideHandout` per cambiare l'immagine di sfondo in tempo reale a GM e giocatori.
+  - **Uscita verso altra mappa Overworld**: `actionLabel` intercettato per chiamare `syncService.changeActiveMap('<target_map_id>')`.
+
+### 2. Mappa Full-Art HD del Dungeon + Bollini Numerati Trascinabili
+1. **Immagine mappa HD**: Usare `image-generator` sull'immagine sorgente per rimuovere eventuale testo stampato e riempire la pergamena in 16:9 HD full-art (`assets/images/<dungeon>_mappa.jpg`).
+2. **Scena Mappa**: Aggiungere la mappa come ultima scena (`mapSceneIndex = scenes.length - 1`) in `scene_registry.dart`.
+3. **Pulsante "VAI ALLA MAPPA" / "TORNA ALLA SCENA"** (in basso a sinistra in `sub_map_view.dart`):
+   - Salvare l'ultima stanza visitata in una proprietà `static int last<Dungeon>SceneIndex = 0;` su `SubMapView` (così resiste anche ai cambi di tab).
+   - Quando `sceneIndex == mapSceneIndex`:
+     - Il pulsante in basso a sinistra mostra **"TORNA ALLA SCENA"** e riporta a `last<Dungeon>SceneIndex`.
+     - Anche la freccia `<-` in AppBar torna a `last<Dungeon>SceneIndex` (mentre dalle altre stanze del dungeon torna a `'overworld'`).
+     - Nascondere `gmSceneControls` (`SCENA PREC.`) su `sceneIndex == mapSceneIndex` per evitare ridondanza.
+4. **Bollini Numerati Trascinabili e Isolati per Mappa**:
+   - Renderizzare la mappa dentro `InteractiveViewer` -> `AspectRatio(aspectRatio: 16 / 9)` -> `LayoutBuilder` -> `Stack`.
+   - Definire i bollini di default come `List<MapNode>` con `subMapId: '<dungeon>_mappa'` e `targetSubMap: '<sceneIndex>'` (supportando anche più bollini con lo stesso numero, es. `3a`, `3b`, `3c` o `5a`, `5b`).
+   - Al `onPanUpdate` aggiornare un offset locale fluido; al `onPanEnd` salvare tramite `syncService.updateMapNodes([...otherNodes, ...updatedPins])` filtrando `n.subMapId != '<dungeon>_mappa'` per non toccare mai i bollini delle altre mappe.
+   - Al `onTap` (solo GM): salvare `last<Dungeon>SceneIndex = targetIdx` e navigare con `syncService.changeActiveMap('<dungeon_id>', sceneIndex: targetIdx)`.
+
+### 3. Isolamento Comandi Top-Bar
+- Freccia `<-` AppBar: torna a `'villaggio_orlo'` solo se `subMapId.startsWith('orlo_') || subMapId.startsWith('locanda_tre_cervi')`; tutte le altre mappe tornano a `'overworld'`.
+- Pulsanti specifici di una zona (`IL CAVALCAWARG`, `RIPRISTINA MAPPA` su `sentiero_iniziale`; `SIMBOLO MALADÛK` su `sentiero_iniziale` e `caverna_oracolo`) vanno sempre filtrati per `widget.subMapId`.
 
 ## Key conventions
 

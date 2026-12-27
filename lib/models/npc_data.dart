@@ -464,4 +464,24 @@ const List<NpcData> npcList = [
     ],
     abilities: ['Tiro Furtivo', 'Riflessi di Anatra'],
   ),
+  NpcData(
+    id: 'npc_roric',
+    name: 'Roric',
+    category: 'viaggi',
+    imageAsset: 'assets/images/roric.jpg',
+    description:
+        "Un giovane ragazzo dai capelli rossi rapito dai briganti e tenuto prigioniero in un bozzolo "
+        "nel Nido del Ragno Matriarca (Caverna dell'Oracolo). È terrorizzato ma sveglio e pieno di risorse.",
+    stats: [
+      'Movimento: 10',
+      'PF (Punti Ferita): 6',
+      'PV (Punti Volontà): 10',
+    ],
+    skills: [
+      'Sgattaiolare: 12',
+      'Sfuggire: 11',
+    ],
+    weapons: [],
+    abilities: ['Piccolo e agile'],
+  ),
 ];

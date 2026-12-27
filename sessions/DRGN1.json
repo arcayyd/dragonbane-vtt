@@ -1,6 +1,6 @@
 {
   "roomCode": "DRGN1",
-  "activeMapId": "villaggio_orlo",
+  "activeMapId": "caverna_oracolo",
   "characters": {
     "pc_krag": {
       "id": "pc_krag",
@@ -284,26 +284,6 @@
       "isGmOnly": false,
       "isNpc": false,
       "targetedByPlayerId": null
-    },
-    {
-      "tokenId": "token_goblin1",
-      "characterId": "npc_goblin",
-      "name": "Goblin Sentinella",
-      "x": 65,
-      "y": 45,
-      "isGmOnly": false,
-      "isNpc": true,
-      "targetedByPlayerId": null
-    },
-    {
-      "tokenId": "token_goblin_boss",
-      "characterId": "npc_goblin",
-      "name": "Goblin Capo (Nascosto)",
-      "x": 75,
-      "y": 35,
-      "isGmOnly": true,
-      "isNpc": true,
-      "targetedByPlayerId": null
     }
   ],
   "rollLog": [],
@@ -321,7 +301,8 @@
       "yPercent": 59,
       "isGmOnly": false,
       "isLocked": false,
-      "targetSubMap": "villaggio_orlo"
+      "targetSubMap": "villaggio_orlo",
+      "subMapId": "overworld"
     },
     {
       "id": "tempio_ruine",
@@ -331,7 +312,8 @@
       "yPercent": 46.9,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "foresta_ferro"
+      "targetSubMap": "foresta_ferro",
+      "subMapId": "overworld"
     },
     {
       "id": "forte_ghiaccio",
@@ -341,7 +323,8 @@
       "yPercent": 56.6,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "paludi_infestate"
+      "targetSubMap": "paludi_infestate",
+      "subMapId": "overworld"
     },
     {
       "id": "palude_morte",
@@ -351,7 +334,8 @@
       "yPercent": 68.5,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "passo_drakmar"
+      "targetSubMap": "passo_drakmar",
+      "subMapId": "overworld"
     },
     {
       "id": "tomba_segreta",
@@ -361,7 +345,8 @@
       "yPercent": 36.3,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "bosco_magno"
+      "targetSubMap": "bosco_magno",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783167020493",
@@ -371,7 +356,8 @@
       "yPercent": 28.5,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "lago_specchiato"
+      "targetSubMap": "lago_specchiato",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783167048858",
@@ -381,7 +367,8 @@
       "yPercent": 17.2,
       "isGmOnly": false,
       "isLocked": true,
-      "targetSubMap": "picchi_zanna_drago"
+      "targetSubMap": "picchi_zanna_drago",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168064041",
@@ -391,7 +378,8 @@
       "yPercent": 27.5,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "forte_malus"
+      "targetSubMap": "forte_malus",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168101643",
@@ -401,7 +389,8 @@
       "yPercent": 36.7,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "guglia_troll"
+      "targetSubMap": "guglia_troll",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168124194",
@@ -411,7 +400,8 @@
       "yPercent": 62,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "caverna_oracolo"
+      "targetSubMap": "caverna_oracolo",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168161987",
@@ -421,7 +411,8 @@
       "yPercent": 55.8,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "cripta_cavaliere"
+      "targetSubMap": "cripta_cavaliere",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168208959",
@@ -431,7 +422,8 @@
       "yPercent": 64.1,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "breccia_bucaprofonda"
+      "targetSubMap": "breccia_bucaprofonda",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168273158",
@@ -441,7 +433,8 @@
       "yPercent": 78.2,
       "isGmOnly": false,
       "isLocked": false,
-      "targetSubMap": "sentiero_iniziale"
+      "targetSubMap": "sentiero_iniziale",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168303755",
@@ -451,7 +444,8 @@
       "yPercent": 27.1,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "isola_nebbia"
+      "targetSubMap": "isola_nebbia",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168345046",
@@ -461,7 +455,8 @@
       "yPercent": 35,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "tempio_fiamma_purpurea"
+      "targetSubMap": "tempio_fiamma_purpurea",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168369070",
@@ -471,7 +466,8 @@
       "yPercent": 34,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "villaggio_giorno_prima"
+      "targetSubMap": "villaggio_giorno_prima",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168410386",
@@ -481,7 +477,8 @@
       "yPercent": 49.2,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "torre_sospiri"
+      "targetSubMap": "torre_sospiri",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168450873",
@@ -491,7 +488,8 @@
       "yPercent": 55.5,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "locanda_fine_strada"
+      "targetSubMap": "locanda_fine_strada",
+      "subMapId": "overworld"
     },
     {
       "id": "node_1783168485335",
@@ -501,13 +499,436 @@
       "yPercent": 77,
       "isGmOnly": true,
       "isLocked": false,
-      "targetSubMap": "caverna_occhi_morti"
+      "targetSubMap": "caverna_occhi_morti",
+      "subMapId": "overworld"
+    },
+    {
+      "id": "pin_cripta_cavaliere_0",
+      "name": "Cimitero Esterno",
+      "description": "Piccola area circolare fuori dalla cripta. Lapidi antiche e terreno smosso.",
+      "xPercent": 27,
+      "yPercent": 70,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_1",
+      "name": "Lastra di Pietra",
+      "description": "La lastra che copre il condotto d’accesso alla cripta. È stata spostata.",
+      "xPercent": 28.999999999999996,
+      "yPercent": 77,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_2",
+      "name": "Anticamera Circolare",
+      "description": "Grande sala rotonda con pavimento in pietra. Porta a nord verso i corridoi.",
+      "xPercent": 55.00000000000001,
+      "yPercent": 72,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_anticamera",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_3",
+      "name": "Corridoio Sud-Ovest",
+      "description": "Corridoio basso con pareti di terra compressa. Possibili trappole.",
+      "xPercent": 36,
+      "yPercent": 50,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_gallerie",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_4",
+      "name": "Corridoio Sud-Est",
+      "description": "Corridoio simmetrico al lato est. Stessa struttura del precedente.",
+      "xPercent": 76,
+      "yPercent": 50,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_gallerie",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_5",
+      "name": "Corridoio Nord-Ovest",
+      "description": "Collegamento verso la sala principale ovest. Aria stantia.",
+      "xPercent": 36,
+      "yPercent": 37,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_gallerie",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_6",
+      "name": "Corridoio Nord-Est",
+      "description": "Collegamento verso la sala principale est. Tracce di polvere.",
+      "xPercent": 76,
+      "yPercent": 37,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_gallerie",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_7",
+      "name": "Sala Ovest",
+      "description": "Stanza laterale sul lato ovest. Muri crollati parzialmente.",
+      "xPercent": 30,
+      "yPercent": 42,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_servi",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_8",
+      "name": "Sala Est",
+      "description": "Stanza laterale sul lato est. Presenza di manufatti arrugginiti.",
+      "xPercent": 83,
+      "yPercent": 42,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_famiglia",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_9",
+      "name": "Incrocio Centrale",
+      "description": "Nodo di collegamento tra i corridoi. Pilastro centrale.",
+      "xPercent": 56.99999999999999,
+      "yPercent": 46,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_guardiola",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_10",
+      "name": "Sala Settentrionale",
+      "description": "Grande sala con altare o sarcofago al centro.",
+      "xPercent": 54,
+      "yPercent": 33,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_signora",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_cripta_cavaliere_11",
+      "name": "Camera Segreta",
+      "description": "Camera più profonda e settentrionale. Qui riposa il Cavaliere.",
+      "xPercent": 60,
+      "yPercent": 20,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "cripta_tomba",
+      "subMapId": "cripta_cavaliere"
+    },
+    {
+      "id": "pin_villaggio_orlo_0",
+      "name": "Cancello Sud",
+      "description": "Il cancello principale di Orlo.",
+      "xPercent": 50,
+      "yPercent": 84,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_1",
+      "name": "Torre Guardia Sud-Est",
+      "description": "La torre dove si trovava Hardy.",
+      "xPercent": 76,
+      "yPercent": 59,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_2",
+      "name": "Torrione Nord",
+      "description": "Il torrione del cancello nord.",
+      "xPercent": 56.00000000000001,
+      "yPercent": 18,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_3",
+      "name": "Piazza del Villaggio",
+      "description": "La statua dell'Imperatore Drago al centro del villaggio.",
+      "xPercent": 45,
+      "yPercent": 28.999999999999996,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_4",
+      "name": "Locanda Ai Tre Cervi",
+      "description": "La locanda del villaggio.",
+      "xPercent": 41,
+      "yPercent": 36,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "locanda_tre_cervi",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_5",
+      "name": "Negozio di Mastro Ulvar",
+      "description": "Il negozio generale del villaggio.",
+      "xPercent": 38,
+      "yPercent": 23,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "orlo_negozio",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_6",
+      "name": "Fucina",
+      "description": "La fucina di Okald e Badinor.",
+      "xPercent": 33,
+      "yPercent": 28.999999999999996,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_7",
+      "name": "Mulino e Panetteria Halfling",
+      "description": "Il mulino a vento e la panetteria gestita dagli halfling del villaggio.",
+      "xPercent": 47,
+      "yPercent": 66,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "orlo_mulino_halfling",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_8",
+      "name": "Area del Tempio",
+      "description": "Il tempio in rovine sulla collina vicino ad Orlo dove risiede il mistico Dranath.",
+      "xPercent": 60,
+      "yPercent": 41,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "orlo_tempio",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_9",
+      "name": "Capanno di Dranath",
+      "description": "La dimora in pietra del mistico guaritore Dranath.",
+      "xPercent": 47,
+      "yPercent": 47,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "orlo_capanno_dranath",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "pin_villaggio_orlo_10",
+      "name": "Edificio Misterioso",
+      "description": "Edificio evitato dagli abitanti.",
+      "xPercent": 54,
+      "yPercent": 53,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "",
+      "subMapId": "villaggio_orlo"
+    },
+    {
+      "id": "cav_pin_1",
+      "name": "1",
+      "description": "1. Ingresso",
+      "xPercent": 28,
+      "yPercent": 86,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "0",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_2",
+      "name": "2",
+      "description": "2. Galleria della Caverna",
+      "xPercent": 31.24096385542169,
+      "yPercent": 70.3563185031794,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "1",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_3a",
+      "name": "3",
+      "description": "3. Cunicolo Stretto (Nord-Ovest)",
+      "xPercent": 28.018072289156628,
+      "yPercent": 43.42838018741633,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "2",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_3b",
+      "name": "3",
+      "description": "3. Cunicolo Stretto (Sud)",
+      "xPercent": 44,
+      "yPercent": 78.5,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "2",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_3c",
+      "name": "3",
+      "description": "3. Cunicolo Stretto (Est)",
+      "xPercent": 64.931247863525,
+      "yPercent": 44.522219107709674,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "7",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_4",
+      "name": "4",
+      "description": "4. Diramazione",
+      "xPercent": 44.42500175191331,
+      "yPercent": 68.03332573697777,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "3",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_5a",
+      "name": "5",
+      "description": "5. Fiume Sotterraneo (Ovest)",
+      "xPercent": 44.431247863524995,
+      "yPercent": 56.75555039004728,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "4",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_5b",
+      "name": "5",
+      "description": "5. Fiume Sotterraneo (Est)",
+      "xPercent": 51.92188034118751,
+      "yPercent": 61.988887521558425,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "4",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_6",
+      "name": "6",
+      "description": "6. Lago Sotterraneo",
+      "xPercent": 58.41563093941572,
+      "yPercent": 62.38333143424444,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "5",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_7",
+      "name": "7",
+      "description": "7. Caverna delle Reliquie",
+      "xPercent": 59.78750076912338,
+      "yPercent": 49.149994302733326,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "6",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_8",
+      "name": "8",
+      "description": "8. Tana dei Ragnetti",
+      "xPercent": 43.5718768373609,
+      "yPercent": 46.37221895580285,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "9",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_9",
+      "name": "9",
+      "description": "9. Nido della Progenie",
+      "xPercent": 44.57499495792659,
+      "yPercent": 30.5,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "10",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_10",
+      "name": "10",
+      "description": "10. Nido del Ragno Matriarca",
+      "xPercent": 25.77710843373494,
+      "yPercent": 18.856760374832664,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "11",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_11",
+      "name": "11",
+      "description": "11. Ponte Intrecciato",
+      "xPercent": 58.437493975136675,
+      "yPercent": 35.01111247844159,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "12",
+      "subMapId": "caverna_oracolo_mappa"
+    },
+    {
+      "id": "cav_pin_12",
+      "name": "12",
+      "description": "12. Fortezza",
+      "xPercent": 75.9737320993608,
+      "yPercent": 18.090545914559975,
+      "isGmOnly": false,
+      "isLocked": false,
+      "targetSubMap": "8",
+      "subMapId": "caverna_oracolo_mappa"
     }
   ],
   "revealedHandouts": {
     "sentiero_iniziale": 4,
     "overworld": 0,
-    "villaggio_orlo": 0,
-    "show_maladuk_symbol": 0
+    "villaggio_orlo": 2,
+    "show_maladuk_symbol": 0,
+    "cripta_cavaliere": 1,
+    "cripta_guardiola": 0,
+    "caverna_oracolo": 3,
+    "reveal_matriarca": 0
   }
 }
