@@ -627,6 +627,11 @@ const Map<String, SceneConfig> sceneRegistry = {
             targetSceneIndex: 7,
             icon: Icons.grid_on,
           ),
+          DirectionButtonData(
+            label: "Vai alla cripta",
+            targetSceneIndex: 12,
+            icon: Icons.door_front_door,
+          ),
         ],
       ),
 
@@ -1030,6 +1035,38 @@ const Map<String, SceneConfig> sceneRegistry = {
           DirectionButtonData(
             label: "Torna indietro",
             targetSceneIndex: 1,
+            icon: Icons.arrow_back,
+          ),
+        ],
+      ),
+
+      // Scene 12: 7. PORTA DI FERRO
+      SceneData(
+        backgroundAsset: 'assets/images/guglia_troll_griglia_cripta.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "GUGLIA DEL TROLL - 7. PORTA DI FERRO",
+          readAloud:
+              "7. PORTA DI FERRO\n"
+              "In fondo alla breve scala a chiocciola sotto il portello del salone, un’imponente porta di ferro rinforzata sbarra l’accesso alla cripta sotterranea.",
+          bodyText:
+              "✦ Apertura dall'esterno: La porta è chiusa a chiave (la chiave si trova nel nido delle arpie sul tetto #6). "
+              "Può essere aperta con la chiave o con la magia (BLOCCA/SBLOCCA, oppure DISPERDERE + BLOCCA/SBLOCCA come fa Harga), oppure sfondata (100 PF, valore di armatura 20).\n\n"
+              "✦ Attenzione: Appena i personaggi entrano nella Cripta (#8), la porta di ferro si richiude alle loro spalle e non ha serratura dal lato interno.",
+        ),
+        directions: [
+          DirectionButtonData(
+            label: "Entra nella Cripta (#8)",
+            targetSceneIndex: 11,
+            icon: Icons.arrow_forward,
+          ),
+          DirectionButtonData(
+            label: "Torna al Salone (#2)",
+            targetSceneIndex: 1,
+            icon: Icons.arrow_upward,
+          ),
+          DirectionButtonData(
+            label: "Torna al Cancello Rosso (#1)",
+            targetSceneIndex: 0,
             icon: Icons.arrow_back,
           ),
         ],

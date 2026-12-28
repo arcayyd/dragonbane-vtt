@@ -484,4 +484,29 @@ const List<NpcData> npcList = [
     weapons: [],
     abilities: ['Piccolo e agile'],
   ),
+  NpcData(
+    id: 'npc_harga',
+    name: 'Harga',
+    category: 'viaggi',
+    imageAsset: 'assets/images/harga_handout.jpg',
+    description:
+        "Una troll alchimista e strega che vive barricata nella Guglia del Troll per studiare erbe medicinali, "
+        "veleni e pozioni. È in guerra giurata con le arpie sul tetto che le hanno rubato la chiave della cripta.",
+    stats: [
+      'Ferocia: 2',
+      'Taglia: Normale',
+      'Movimento: 10',
+      'PF (Punti Ferita): 32',
+      'Armatura: 4 (pelle di troll)',
+    ],
+    skills: [
+      'Animismo / Magia',
+      'Miti e Leggende: 14',
+      'Rissa / Artigli',
+    ],
+    weapons: [
+      'Artigli / Bastone da Strega',
+    ],
+    abilities: ['Rigenerazione Troll', 'Pozioni e Veleni', 'Disperdere / Blocca-Sblocca'],
+  ),
 ];
