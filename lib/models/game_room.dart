@@ -10,7 +10,8 @@ class GameRoom {
   final Map<String, String> playerSelections; // PlayerId -> CharacterId
   final List<MapNode> mapNodes; // Dynamic coordinates of map locations
   final Map<String, int> revealedHandouts; // MapId -> scene index (0 = pass handout, 1 = lost man, 2 = map)
-  
+  final String? activeMusicTrackId; // Currently playing GM/TV audio track id
+
   GameRoom({
     required this.roomCode,
     this.activeMapId = 'overworld',
@@ -20,6 +21,7 @@ class GameRoom {
     this.playerSelections = const {},
     this.mapNodes = const [],
     this.revealedHandouts = const {},
+    this.activeMusicTrackId,
   });
 
   GameRoom copyWith({
@@ -31,6 +33,8 @@ class GameRoom {
     Map<String, String>? playerSelections,
     List<MapNode>? mapNodes,
     Map<String, int>? revealedHandouts,
+    String? activeMusicTrackId,
+    bool clearActiveMusicTrack = false,
   }) {
     return GameRoom(
       roomCode: roomCode ?? this.roomCode,
@@ -41,6 +45,9 @@ class GameRoom {
       playerSelections: playerSelections ?? this.playerSelections,
       mapNodes: mapNodes ?? this.mapNodes,
       revealedHandouts: revealedHandouts ?? this.revealedHandouts,
+      activeMusicTrackId: clearActiveMusicTrack
+          ? null
+          : (activeMusicTrackId ?? this.activeMusicTrackId),
     );
   }
 
@@ -54,6 +61,7 @@ class GameRoom {
       'playerSelections': playerSelections,
       'mapNodes': mapNodes.map((n) => n.toJson()).toList(),
       'revealedHandouts': revealedHandouts,
+      'activeMusicTrackId': activeMusicTrackId,
     };
   }
 
@@ -91,6 +99,7 @@ class GameRoom {
           .map((n) => MapNode.fromJson(Map<String, dynamic>.from(n)))
           .toList(),
       revealedHandouts: handoutsMap,
+      activeMusicTrackId: json['activeMusicTrackId'] as String?,
     );
   }
 }

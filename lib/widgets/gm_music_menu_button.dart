@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import '../core/audio/vtt_audio_service.dart';
+import '../core/sync/sync_interface.dart';
 import '../core/theme.dart';
 
 class GmMusicMenuButton extends StatelessWidget {
   const GmMusicMenuButton({super.key});
 
-  Widget _buildTrackTile(VttAudioTrack track, VttAudioTrack? current, VttAudioService audio) {
+  Widget _buildTrackTile(VttAudioTrack track, VttAudioTrack? current, VttAudioService audio, VttSyncService syncService) {
     final isSelected = current?.id == track.id;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -46,13 +48,17 @@ class GmMusicMenuButton extends StatelessWidget {
           color: isSelected ? Colors.redAccent : VttTheme.accent,
           size: 28,
         ),
-        onTap: () => audio.toggleTrack(track),
+        onTap: () {
+          audio.toggleTrack(track);
+          syncService.setActiveMusicTrack(audio.currentTrack?.id);
+        },
       ),
     );
   }
 
   void _showMusicDialog(BuildContext context) {
     final audio = VttAudioService.instance;
+    final syncService = Provider.of<VttSyncService>(context, listen: false);
     showDialog(
       context: context,
       builder: (ctx) {
@@ -79,7 +85,7 @@ class GmMusicMenuButton extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      "MUSICA AMBIENTE (SOLO GM)",
+                      "MUSICA AMBIENTE (GM + TV)",
                       style: GoogleFonts.cinzel(
                         color: VttTheme.accent,
                         fontSize: 15,
@@ -103,7 +109,7 @@ class GmMusicMenuButton extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            ...generalTracks.map((t) => _buildTrackTile(t, current, audio)),
+                            ...generalTracks.map((t) => _buildTrackTile(t, current, audio, syncService)),
                             if (cavernaTracks.isNotEmpty)
                               Container(
                                 margin: const EdgeInsets.only(bottom: 8),
@@ -138,7 +144,7 @@ class GmMusicMenuButton extends StatelessWidget {
                                     iconColor: VttTheme.accent,
                                     collapsedIconColor: VttTheme.accent,
                                     childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
-                                    children: cavernaTracks.map((t) => _buildTrackTile(t, current, audio)).toList(),
+                                    children: cavernaTracks.map((t) => _buildTrackTile(t, current, audio, syncService)).toList(),
                                   ),
                                 ),
                               ),
@@ -176,7 +182,10 @@ class GmMusicMenuButton extends StatelessWidget {
               actions: [
                 if (current != null)
                   TextButton.icon(
-                    onPressed: () => audio.stop(),
+                    onPressed: () {
+                      audio.stop();
+                      syncService.setActiveMusicTrack(null);
+                    },
                     icon: const Icon(Icons.volume_off, color: Colors.redAccent, size: 16),
                     label: const Text("STOP", style: TextStyle(color: Colors.redAccent)),
                   ),

@@ -1498,6 +1498,7 @@ class _SubMapViewState extends State<SubMapView> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
             VttAudioService.instance.ensureTrackById(trackId);
+            syncService.setActiveMusicTrack(trackId);
           });
         }
       }
@@ -1669,6 +1670,7 @@ class _SubMapViewState extends State<SubMapView> {
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("fight matriarca")) {
                       VttAudioService.instance.ensureTrackById('fight_saakshal');
+                      syncService.setActiveMusicTrack('fight_saakshal');
                       _showGmStatblockImagesDialog(
                         context,
                         "IL RAGNO MATRIARCA SAAK'SHAL (SOLO GM)",
@@ -1687,6 +1689,7 @@ class _SubMapViewState extends State<SubMapView> {
                       _showProfezieOracoloDialog(context);
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight anguilla") {
                       VttAudioService.instance.ensureTrackById('fight_bestiale');
+                      syncService.setActiveMusicTrack('fight_bestiale');
                       syncService.revealHandout('show_anguilla_handout');
                       _showGmStatblockImageDialog(context, "L'ANGUILLA BESTIALE (SOLO GM)", "assets/images/anguilla_statblock.jpg");
                     } else if (actionLabel != null && (actionLabel.toLowerCase() == "mostra brigante" || actionLabel.toLowerCase() == "nascondi brigante")) {
@@ -1697,6 +1700,7 @@ class _SubMapViewState extends State<SubMapView> {
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragnetti") {
                       VttAudioService.instance.ensureTrackById('spider_battle');
+                      syncService.setActiveMusicTrack('spider_battle');
                       _showGmStatblockImageDialog(context, "RAGNETTO (SOLO GM)", "assets/images/ragnetti_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragni giganti") {
                       _showGmStatblockImageDialog(context, "RAGNO GIGANTE (SOLO GM)", "assets/images/ragni_giganti_statblock.jpg");
@@ -1705,6 +1709,7 @@ class _SubMapViewState extends State<SubMapView> {
                         syncService.hideHandout('show_agra_handout');
                       } else {
                         VttAudioService.instance.ensureTrackById('fight_orchi');
+                        syncService.setActiveMusicTrack('fight_orchi');
                         syncService.revealHandout('show_agra_handout');
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("foresta di ferro")) {

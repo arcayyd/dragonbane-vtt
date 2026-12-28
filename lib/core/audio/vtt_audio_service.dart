@@ -122,6 +122,13 @@ class VttAudioService extends ChangeNotifier {
         window.__vttAudio.onerror = function(e) {
           console.warn('Audio load/playback error:', e);
         };
+        window.__vttAudioNeedsUnlock = false;
+        window.addEventListener('pointerdown', function() {
+          if (window.__vttAudioNeedsUnlock && window.__vttAudio && window.__vttAudio.src) {
+            window.__vttAudioNeedsUnlock = false;
+            window.__vttAudio.play().catch(function(e) { console.warn('Audio retry error:', e); });
+          }
+        });
       }
       '''
     ]);
@@ -162,7 +169,12 @@ class VttAudioService extends ChangeNotifier {
           window.__vttAudio.src = '$safePath';
           window.__vttAudio.loop = true;
           window.__vttAudio.volume = $_volume;
-          window.__vttAudio.play().catch(function(e) { console.warn('Audio play error:', e); });
+          window.__vttAudio.play().then(function() {
+            window.__vttAudioNeedsUnlock = false;
+          }).catch(function(e) {
+            window.__vttAudioNeedsUnlock = true;
+            console.warn('Audio play error:', e);
+          });
         }
         '''
       ]);

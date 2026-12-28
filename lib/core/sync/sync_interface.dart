@@ -30,6 +30,7 @@ abstract class VttSyncService extends ChangeNotifier {
   Future<void> updateMapNodes(List<MapNode> nodes);
   Future<void> revealHandout(String mapId);
   Future<void> hideHandout(String mapId);
+  Future<void> setActiveMusicTrack(String? trackId);
 
   // GM active NPC for statblock viewing
   String? get activeGmNpcId;

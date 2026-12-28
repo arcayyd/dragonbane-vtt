@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../models/character.dart';
 import '../../models/game_room.dart';
 import '../../models/map_node.dart';
+import '../audio/vtt_audio_service.dart';
 import 'sync_interface.dart';
 
 class MockSyncProvider extends ChangeNotifier implements VttSyncService {
@@ -48,6 +49,7 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
           // Check for state changes to avoid unnecessary notification loops
           if (_currentRoom == null ||
               _currentRoom!.activeMapId != updatedRoom.activeMapId ||
+              _currentRoom!.activeMusicTrackId != updatedRoom.activeMusicTrackId ||
               _currentRoom!.tokens.length != updatedRoom.tokens.length ||
               _currentRoom!.mapNodes.length != updatedRoom.mapNodes.length ||
               jsonEncode(_currentRoom!.tokens) != jsonEncode(updatedRoom.tokens) ||
@@ -56,6 +58,7 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
               jsonEncode(_currentRoom!.revealedHandouts) != jsonEncode(updatedRoom.revealedHandouts)) {
             
             _currentRoom = updatedRoom;
+            _syncPlayerAudio(updatedRoom);
             notifyListeners();
           }
         }
@@ -89,6 +92,16 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
   @override
   bool get isGm => _isGm;
 
+  void _syncPlayerAudio(GameRoom room) {
+    if (_isGm) return;
+    final trackId = room.activeMusicTrackId;
+    if (trackId == null) {
+      VttAudioService.instance.stop();
+    } else {
+      VttAudioService.instance.ensureTrackById(trackId);
+    }
+  }
+
   // Broadcast updates to all instances connected to the same room code
   static void _broadcastRoomChange(String roomCode) {
     final updatedRoom = _serverRooms[roomCode];
@@ -97,6 +110,7 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
     for (var instance in _activeInstances) {
       if (instance._currentRoom?.roomCode == roomCode) {
         instance._currentRoom = updatedRoom;
+        instance._syncPlayerAudio(updatedRoom);
         instance.notifyListeners();
       }
     }
@@ -449,6 +463,20 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
   }
 
   @override
+  Future<void> setActiveMusicTrack(String? trackId) async {
+    if (_currentRoom == null || !_isGm) return;
+    final code = _currentRoom!.roomCode;
+    final room = _serverRooms[code]!;
+    if (room.activeMusicTrackId == trackId) return;
+
+    final updatedRoom = trackId == null
+        ? room.copyWith(clearActiveMusicTrack: true)
+        : room.copyWith(activeMusicTrackId: trackId);
+    _serverRooms[code] = updatedRoom;
+    _broadcastRoomChange(code);
+  }
+
+  @override
   Future<void> hideHandout(String mapId) async {
     if (_currentRoom == null || !_isGm) return;
     final code = _currentRoom!.roomCode;
@@ -472,6 +500,20 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
       activeMapId: newActiveMap,
       revealedHandouts: updatedHandouts,
     );
+    _serverRooms[code] = updatedRoom;
+    _broadcastRoomChange(code);
+  }
+
+  @override
+  Future<void> setActiveMusicTrack(String? trackId) async {
+    if (_currentRoom == null || !_isGm) return;
+    final code = _currentRoom!.roomCode;
+    final room = _serverRooms[code]!;
+    if (room.activeMusicTrackId == trackId) return;
+
+    final updatedRoom = trackId == null
+        ? room.copyWith(clearActiveMusicTrack: true)
+        : room.copyWith(activeMusicTrackId: trackId);
     _serverRooms[code] = updatedRoom;
     _broadcastRoomChange(code);
   }
