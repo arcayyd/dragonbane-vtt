@@ -1002,10 +1002,17 @@ const Map<String, SceneConfig> sceneRegistry = {
         gmNotes: GmNotesData(
           sectionTitle: "GRIGLIA TATTICA — CRIPTA SOTTO LA TORRE",
           readAloud:
-              "GUGLIA DEL TROLL — MAPPA TATTICA CRIPTA\n"
-              "Visuale tattica della cripta sotterranea decorata con i 4 volti dei draghi nei quadranti.",
-          narrative:
-              "✦ Mappa Tattica Cripta: Ambiente sotterraneo con le lastre dei quattro draghi (A, B, C, D), la porta di ferro (#7) ed il basamento centrale.\n\n"
+              "Una grande sala circolare si apre davanti a voi. Al centro si alza un piedistallo di pietra con uno scrigno in cima. "
+              "A terra, sotto la polvere, scorgete un bellissimo mosaico diviso in quattro scene — due con magnifici draghi e due con orribili mostri — e tre nicchie buie a nord, sud ed est.",
+          bodyText:
+              "✦ Completa Oscurità: Serve una fonte di luce per vedere nella cripta.\n\n"
+              "✦ Il Mosaico (Lastre a pressione): A e D (demoni) vs B e C (draghi). Se il peso totale tra i due tipi è diverso, dopo 2 round si sveglia 1 guardiano (nicchia nord); ulteriori squilibri svegliano gli altri. "
+              "Metodo d'esempio: due PG di peso simile salgono insieme su lastre di tipo diverso (tiro di ACROBAZIA con un favore).\n\n"
+              "✦ Guardiani Non-Morti: 3 Scheletri Campioni nelle nicchie (N, S, E). Si svegliano per squilibrio sul mosaico o tentativo di sfondare la porta e combattono finché non sono sconfitti o i PG lasciano la torre.\n\n"
+              "✦ Il Piedistallo: Scrigno aperto con simboli draconici (MITI E LEGGENDE). Contiene 2 grandi zaffiri ottagonali (50 mo l'uno), altre ricchezze pari a 3 tesori e l'eventuale pezzo della statuetta.\n\n"
+              "✦ OVEST — Porta di Ferro (#7): Si chiude all'ingresso, senza serratura interna (no BLOCCA/SBLOCCA). Sfondabile (100 PF, armatura 20), ma sveglia tutti e 3 i guardiani. "
+              "Esaminando il rilievo (o LOCALIZZARE) si notano due cavità ottagonali sopra la luna e sotto Eledain: inserendo i 2 zaffiri la porta si apre (“Sopra la luna, sotto la terra, cadono le stelle”). Gli zaffiri si rimuovono solo a porta chiusa.\n\n"
+              "✦ Harga: Se restano bloccati può aprire da fuori (DISPERDERE + BLOCCA/SBLOCCA) credendoli morti, o sorprenderli all'uscita (attacca se feriti gravi, altrimenti fugge giurando vendetta).\n\n"
               "✦ Controlli GM: Usa 'Sali al primo piano' per risalire il portello, 'Torna al tetto' per andare in cima o 'Torna indietro' per ripristinare la vista illustrata.",
         ),
         directions: [],
