@@ -1618,9 +1618,10 @@ class _SubMapViewState extends State<SubMapView> {
               ),
             ),
 
-            // Scene navigation controls (Directional or GM Actions or GM Previous/Next)
-            if (currentScene != null &&
-                (currentScene.directions.isNotEmpty || (syncService.isGm && currentScene.gmActions.isNotEmpty)))
+            // Scene navigation controls (GM-only: Directional + GM Actions)
+            if (syncService.isGm &&
+                currentScene != null &&
+                (currentScene.directions.isNotEmpty || currentScene.gmActions.isNotEmpty))
               directionalSceneControls(
                 directions: currentScene.directions,
                 gmActions: currentScene.gmActions.map((a) {

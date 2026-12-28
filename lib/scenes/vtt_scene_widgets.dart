@@ -438,6 +438,7 @@ Widget directionalSceneControls({
   bool isGm = false,
   required Function(int targetSceneIndex, {String? actionLabel}) onSelectDirection,
 }) {
+  if (!isGm) return const SizedBox.shrink();
   final List<Widget> children = [];
 
   // General direction buttons
