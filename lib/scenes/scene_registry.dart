@@ -1004,6 +1004,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 11: GRIGLIA TATTICA — CRIPTA SOTTO LA TORRE
       SceneData(
         backgroundAsset: 'assets/images/guglia_troll_griglia_cripta.jpg',
+        musicTrackId: 'guglia_cripta',
         gmNotes: GmNotesData(
           sectionTitle: "GRIGLIA TATTICA — CRIPTA SOTTO LA TORRE",
           readAloud:
@@ -1048,6 +1049,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 12: 7. PORTA DI FERRO
       SceneData(
         backgroundAsset: 'assets/images/guglia_troll_porta_ferro.jpg',
+        musicTrackId: 'guglia_cripta',
         gmNotes: GmNotesData(
           sectionTitle: "GUGLIA DEL TROLL - 7. PORTA DI FERRO",
           readAloud:

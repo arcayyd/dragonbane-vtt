@@ -98,6 +98,13 @@ const List<VttAudioTrack> vttAudioTracks = [
     icon: Icons.waves,
     group: 'Caverna Oracolo',
   ),
+  VttAudioTrack(
+    id: 'guglia_cripta',
+    label: 'Cripta',
+    asset: 'assets/audio/guglia_cripta.mp3',
+    icon: Icons.door_front_door,
+    group: 'Guglia del Troll',
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.

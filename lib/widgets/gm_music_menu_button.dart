@@ -56,6 +56,58 @@ class GmMusicMenuButton extends StatelessWidget {
     );
   }
 
+  Widget _buildGroupSubmenu(
+    BuildContext ctx,
+    String title,
+    String groupKey,
+    List<VttAudioTrack> tracks,
+    VttAudioTrack? current,
+    VttAudioService audio,
+  ) {
+    if (tracks.isEmpty) return const SizedBox.shrink();
+    final isGroupPlaying = current != null && current.group == groupKey;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.28),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isGroupPlaying ? Colors.greenAccent.withOpacity(0.6) : Colors.white12,
+        ),
+      ),
+      child: Theme(
+        data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          initiallyExpanded: isGroupPlaying,
+          leading: Icon(
+            Icons.folder_open,
+            color: isGroupPlaying ? Colors.greenAccent : VttTheme.accent,
+          ),
+          title: Text(
+            title,
+            style: GoogleFonts.cinzel(
+              color: isGroupPlaying ? Colors.greenAccent : VttTheme.accent,
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.0,
+            ),
+          ),
+          subtitle: Text(
+            "${tracks.length} ${tracks.length == 1 ? 'traccia' : 'tracce'}",
+            style: const TextStyle(color: VttTheme.textMuted, fontSize: 11),
+          ),
+          iconColor: VttTheme.accent,
+          collapsedIconColor: VttTheme.accent,
+          childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+          children: tracks.map((t) => _buildTrackTile(t, current, audio, syncServiceFromCtx(ctx))).toList(),
+        ),
+      ),
+    );
+  }
+
+  VttSyncService syncServiceFromCtx(BuildContext ctx) =>
+      Provider.of<VttSyncService>(ctx, listen: false);
+
   void _showMusicDialog(BuildContext context) {
     final audio = VttAudioService.instance;
     final syncService = Provider.of<VttSyncService>(context, listen: false);
@@ -68,7 +120,7 @@ class GmMusicMenuButton extends StatelessWidget {
             final current = audio.currentTrack;
             final generalTracks = vttAudioTracks.where((t) => t.group == null).toList();
             final cavernaTracks = vttAudioTracks.where((t) => t.group == 'Caverna Oracolo').toList();
-            final isCavernaPlaying = current != null && current.group == 'Caverna Oracolo';
+            final gugliaTracks = vttAudioTracks.where((t) => t.group == 'Guglia del Troll').toList();
             return AlertDialog(
               backgroundColor: const Color(0xff1b1714),
               shape: RoundedRectangleBorder(
@@ -110,44 +162,8 @@ class GmMusicMenuButton extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             ...generalTracks.map((t) => _buildTrackTile(t, current, audio, syncService)),
-                            if (cavernaTracks.isNotEmpty)
-                              Container(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.28),
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: isCavernaPlaying ? Colors.greenAccent.withOpacity(0.6) : Colors.white12,
-                                  ),
-                                ),
-                                child: Theme(
-                                  data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
-                                  child: ExpansionTile(
-                                    initiallyExpanded: isCavernaPlaying,
-                                    leading: Icon(
-                                      Icons.folder_open,
-                                      color: isCavernaPlaying ? Colors.greenAccent : VttTheme.accent,
-                                    ),
-                                    title: Text(
-                                      "CAVERNA DELL'ORACOLO",
-                                      style: GoogleFonts.cinzel(
-                                        color: isCavernaPlaying ? Colors.greenAccent : VttTheme.accent,
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.bold,
-                                        letterSpacing: 1.0,
-                                      ),
-                                    ),
-                                    subtitle: Text(
-                                      "${cavernaTracks.length} tracce",
-                                      style: const TextStyle(color: VttTheme.textMuted, fontSize: 11),
-                                    ),
-                                    iconColor: VttTheme.accent,
-                                    collapsedIconColor: VttTheme.accent,
-                                    childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
-                                    children: cavernaTracks.map((t) => _buildTrackTile(t, current, audio, syncService)).toList(),
-                                  ),
-                                ),
-                              ),
+                            _buildGroupSubmenu(ctx, "CAVERNA DELL'ORACOLO", 'Caverna Oracolo', cavernaTracks, current, audio),
+                            _buildGroupSubmenu(ctx, "GUGLIA DEL TROLL", 'Guglia del Troll', gugliaTracks, current, audio),
                           ],
                         ),
                       ),
