@@ -6,6 +6,51 @@ import '../core/theme.dart';
 class GmMusicMenuButton extends StatelessWidget {
   const GmMusicMenuButton({super.key});
 
+  Widget _buildTrackTile(VttAudioTrack track, VttAudioTrack? current, VttAudioService audio) {
+    final isSelected = current?.id == track.id;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? const Color(0xff1d3324)
+            : Colors.black.withOpacity(0.35),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isSelected ? Colors.greenAccent : Colors.white12,
+          width: isSelected ? 1.5 : 1,
+        ),
+      ),
+      child: ListTile(
+        leading: Icon(
+          track.icon,
+          color: isSelected ? Colors.greenAccent : VttTheme.accent,
+        ),
+        title: Text(
+          track.label.toUpperCase(),
+          style: GoogleFonts.cinzel(
+            color: isSelected ? Colors.greenAccent : Colors.white,
+            fontSize: 13,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.0,
+          ),
+        ),
+        subtitle: Text(
+          isSelected ? "In riproduzione (loop)" : "Clicca per avviare in loop",
+          style: TextStyle(
+            color: isSelected ? Colors.greenAccent.withOpacity(0.8) : VttTheme.textMuted,
+            fontSize: 11,
+          ),
+        ),
+        trailing: Icon(
+          isSelected ? Icons.stop_circle : Icons.play_circle_fill,
+          color: isSelected ? Colors.redAccent : VttTheme.accent,
+          size: 28,
+        ),
+        onTap: () => audio.toggleTrack(track),
+      ),
+    );
+  }
+
   void _showMusicDialog(BuildContext context) {
     final audio = VttAudioService.instance;
     showDialog(
@@ -15,6 +60,9 @@ class GmMusicMenuButton extends StatelessWidget {
           listenable: audio,
           builder: (ctx, _) {
             final current = audio.currentTrack;
+            final generalTracks = vttAudioTracks.where((t) => t.group == null).toList();
+            final cavernaTracks = vttAudioTracks.where((t) => t.group == 'Caverna Oracolo').toList();
+            final isCavernaPlaying = current != null && current.group == 'Caverna Oracolo';
             return AlertDialog(
               backgroundColor: const Color(0xff1b1714),
               shape: RoundedRectangleBorder(
@@ -43,55 +91,61 @@ class GmMusicMenuButton extends StatelessWidget {
                 ],
               ),
               content: SizedBox(
-                width: 360,
+                width: 380,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ...vttAudioTracks.map((track) {
-                      final isSelected = current?.id == track.id;
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? const Color(0xff1d3324)
-                              : Colors.black.withOpacity(0.35),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: isSelected ? Colors.greenAccent : Colors.white12,
-                            width: isSelected ? 1.5 : 1,
-                          ),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 380),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            ...generalTracks.map((t) => _buildTrackTile(t, current, audio)),
+                            if (cavernaTracks.isNotEmpty)
+                              Container(
+                                margin: const EdgeInsets.only(bottom: 8),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.28),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isCavernaPlaying ? Colors.greenAccent.withOpacity(0.6) : Colors.white12,
+                                  ),
+                                ),
+                                child: Theme(
+                                  data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
+                                  child: ExpansionTile(
+                                    initiallyExpanded: isCavernaPlaying,
+                                    leading: Icon(
+                                      Icons.folder_open,
+                                      color: isCavernaPlaying ? Colors.greenAccent : VttTheme.accent,
+                                    ),
+                                    title: Text(
+                                      "CAVERNA DELL'ORACOLO",
+                                      style: GoogleFonts.cinzel(
+                                        color: isCavernaPlaying ? Colors.greenAccent : VttTheme.accent,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 1.0,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      "${cavernaTracks.length} tracce",
+                                      style: const TextStyle(color: VttTheme.textMuted, fontSize: 11),
+                                    ),
+                                    iconColor: VttTheme.accent,
+                                    collapsedIconColor: VttTheme.accent,
+                                    childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+                                    children: cavernaTracks.map((t) => _buildTrackTile(t, current, audio)).toList(),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
-                        child: ListTile(
-                          leading: Icon(
-                            track.icon,
-                            color: isSelected ? Colors.greenAccent : VttTheme.accent,
-                          ),
-                          title: Text(
-                            track.label.toUpperCase(),
-                            style: GoogleFonts.cinzel(
-                              color: isSelected ? Colors.greenAccent : Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.0,
-                            ),
-                          ),
-                          subtitle: Text(
-                            isSelected ? "In riproduzione (loop)" : "Clicca per avviare in loop",
-                            style: TextStyle(
-                              color: isSelected ? Colors.greenAccent.withOpacity(0.8) : VttTheme.textMuted,
-                              fontSize: 11,
-                            ),
-                          ),
-                          trailing: Icon(
-                            isSelected ? Icons.stop_circle : Icons.play_circle_fill,
-                            color: isSelected ? Colors.redAccent : VttTheme.accent,
-                            size: 28,
-                          ),
-                          onTap: () => audio.toggleTrack(track),
-                        ),
-                      );
-                    }),
+                      ),
+                    ),
                     const Divider(color: Colors.white12, height: 20),
                     Row(
                       children: [

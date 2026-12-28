@@ -7,12 +7,14 @@ class VttAudioTrack {
   final String label;
   final String asset;
   final IconData icon;
+  final String? group;
 
   const VttAudioTrack({
     required this.id,
     required this.label,
     required this.asset,
     required this.icon,
+    this.group,
   });
 }
 
@@ -22,48 +24,6 @@ const List<VttAudioTrack> vttAudioTracks = [
     label: 'Dungeon',
     asset: 'assets/audio/dungeon.mp3',
     icon: Icons.castle,
-  ),
-  VttAudioTrack(
-    id: 'caverna_oracolo',
-    label: 'Caverna Oracolo',
-    asset: 'assets/audio/caverna_oracolo.mp3',
-    icon: Icons.landscape,
-  ),
-  VttAudioTrack(
-    id: 'tema_saakshal',
-    label: 'Tema Saak’shal',
-    asset: 'assets/audio/tema_saakshal.mp3',
-    icon: Icons.music_note,
-  ),
-  VttAudioTrack(
-    id: 'fight_saakshal',
-    label: 'Fight Saak’shal',
-    asset: 'assets/audio/fight_saakshal.mp3',
-    icon: Icons.whatshot,
-  ),
-  VttAudioTrack(
-    id: 'spider_battle',
-    label: 'Spider Battle',
-    asset: 'assets/audio/spider_battle.mp3',
-    icon: Icons.bug_report,
-  ),
-  VttAudioTrack(
-    id: 'acqua_sotterranea',
-    label: 'Acqua sotterranea',
-    asset: 'assets/audio/acqua_sotterranea.mp3',
-    icon: Icons.water,
-  ),
-  VttAudioTrack(
-    id: 'fight_orchi',
-    label: 'Fight Orchi',
-    asset: 'assets/audio/fight_orchi.mp3',
-    icon: Icons.shield,
-  ),
-  VttAudioTrack(
-    id: 'fight_bestiale',
-    label: 'Fight Bestiale',
-    asset: 'assets/audio/fight_bestiale.mp3',
-    icon: Icons.waves,
   ),
   VttAudioTrack(
     id: 'profezie',
@@ -82,6 +42,61 @@ const List<VttAudioTrack> vttAudioTracks = [
     label: "Gilberd's Theme",
     asset: 'assets/audio/gilberds_theme.mp3',
     icon: Icons.explore,
+  ),
+  VttAudioTrack(
+    id: 'morgans_theme',
+    label: "Morgan's Theme",
+    asset: 'assets/audio/morgans_theme.mp3',
+    icon: Icons.person,
+  ),
+  VttAudioTrack(
+    id: 'caverna_oracolo',
+    label: 'Caverna Oracolo',
+    asset: 'assets/audio/caverna_oracolo.mp3',
+    icon: Icons.landscape,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'tema_saakshal',
+    label: 'Tema Saak’shal',
+    asset: 'assets/audio/tema_saakshal.mp3',
+    icon: Icons.music_note,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'fight_saakshal',
+    label: 'Fight Saak’shal',
+    asset: 'assets/audio/fight_saakshal.mp3',
+    icon: Icons.whatshot,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'spider_battle',
+    label: 'Spider Battle',
+    asset: 'assets/audio/spider_battle.mp3',
+    icon: Icons.bug_report,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'acqua_sotterranea',
+    label: 'Acqua sotterranea',
+    asset: 'assets/audio/acqua_sotterranea.mp3',
+    icon: Icons.water,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'fight_orchi',
+    label: 'Fight Orchi',
+    asset: 'assets/audio/fight_orchi.mp3',
+    icon: Icons.shield,
+    group: 'Caverna Oracolo',
+  ),
+  VttAudioTrack(
+    id: 'fight_bestiale',
+    label: 'Fight Bestiale',
+    asset: 'assets/audio/fight_bestiale.mp3',
+    icon: Icons.waves,
+    group: 'Caverna Oracolo',
   ),
 ];
 
