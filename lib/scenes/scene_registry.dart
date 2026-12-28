@@ -1265,11 +1265,12 @@ const Map<String, SceneConfig> sceneRegistry = {
     mapId: 'caverna_oracolo',
     defaultBackground: 'assets/images/caverna_oracolo_ingresso.jpg',
     defaultOverlay: SceneOverlay.none,
-    defaultMusicTrackId: 'tema_saakshal',
+    defaultMusicTrackId: 'caverna_oracolo',
     scenes: [
       // Scene 0: 1. INGRESSO
       SceneData(
         backgroundAsset: 'assets/images/caverna_oracolo_ingresso.jpg',
+        musicTrackId: 'tema_saakshal',
         gmNotes: GmNotesData(
           sectionTitle: "CAVERNA DELL'ORACOLO - 1. INGRESSO",
           readAloud:
@@ -1692,6 +1693,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 11: 10. NIDO DEL RAGNO MATRIARCA
       SceneData(
         backgroundAsset: 'assets/images/caverna_oracolo_matriarca.jpg',
+        musicTrackId: 'tema_saakshal',
         gmNotes: GmNotesData(
           sectionTitle: "CAVERNA DELL'ORACOLO - 10. NIDO DEL RAGNO MATRIARCA",
           readAloud:

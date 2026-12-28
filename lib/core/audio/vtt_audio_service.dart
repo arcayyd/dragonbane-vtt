@@ -24,6 +24,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     icon: Icons.castle,
   ),
   VttAudioTrack(
+    id: 'caverna_oracolo',
+    label: 'Caverna Oracolo',
+    asset: 'assets/audio/caverna_oracolo.mp3',
+    icon: Icons.landscape,
+  ),
+  VttAudioTrack(
     id: 'tema_saakshal',
     label: 'Tema Saak’shal',
     asset: 'assets/audio/tema_saakshal.mp3',
