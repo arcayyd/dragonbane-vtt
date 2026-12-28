@@ -53,6 +53,18 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/acqua_sotterranea.mp3',
     icon: Icons.water,
   ),
+  VttAudioTrack(
+    id: 'fight_orchi',
+    label: 'Fight Orchi',
+    asset: 'assets/audio/fight_orchi.mp3',
+    icon: Icons.shield,
+  ),
+  VttAudioTrack(
+    id: 'fight_bestiale',
+    label: 'Fight Bestiale',
+    asset: 'assets/audio/fight_bestiale.mp3',
+    icon: Icons.waves,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.

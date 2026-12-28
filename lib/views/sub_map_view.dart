@@ -1686,6 +1686,7 @@ class _SubMapViewState extends State<SubMapView> {
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("profezie")) {
                       _showProfezieOracoloDialog(context);
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight anguilla") {
+                      VttAudioService.instance.ensureTrackById('fight_bestiale');
                       syncService.revealHandout('show_anguilla_handout');
                       _showGmStatblockImageDialog(context, "L'ANGUILLA BESTIALE (SOLO GM)", "assets/images/anguilla_statblock.jpg");
                     } else if (actionLabel != null && (actionLabel.toLowerCase() == "mostra brigante" || actionLabel.toLowerCase() == "nascondi brigante")) {
@@ -1703,6 +1704,7 @@ class _SubMapViewState extends State<SubMapView> {
                       if (room.revealedHandouts['show_agra_handout'] == 1) {
                         syncService.hideHandout('show_agra_handout');
                       } else {
+                        VttAudioService.instance.ensureTrackById('fight_orchi');
                         syncService.revealHandout('show_agra_handout');
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("foresta di ferro")) {
