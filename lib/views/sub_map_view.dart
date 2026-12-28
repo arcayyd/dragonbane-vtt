@@ -1695,6 +1695,7 @@ class _SubMapViewState extends State<SubMapView> {
                         syncService.revealHandout('show_brigante_handout');
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragnetti") {
+                      VttAudioService.instance.ensureTrackById('spider_battle');
                       _showGmStatblockImageDialog(context, "RAGNETTO (SOLO GM)", "assets/images/ragnetti_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragni giganti") {
                       _showGmStatblockImageDialog(context, "RAGNO GIGANTE (SOLO GM)", "assets/images/ragni_giganti_statblock.jpg");
