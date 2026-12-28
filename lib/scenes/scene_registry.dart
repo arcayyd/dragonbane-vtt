@@ -1406,6 +1406,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 4: 5. FIUME SOTTERRANEO
       SceneData(
         backgroundAsset: 'assets/images/caverna_oracolo_fiume.jpg',
+        musicTrackId: 'acqua_sotterranea',
         gmNotes: GmNotesData(
           sectionTitle: "CAVERNA DELL'ORACOLO - 5. FIUME SOTTERRANEO",
           readAloud:
@@ -1440,6 +1441,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 5: 6. LAGO SOTTERRANEO
       SceneData(
         backgroundAsset: 'assets/images/caverna_oracolo_lago.jpg',
+        musicTrackId: 'acqua_sotterranea',
         gmNotes: GmNotesData(
           sectionTitle: "CAVERNA DELL'ORACOLO - 6. LAGO SOTTERRANEO",
           readAloud:

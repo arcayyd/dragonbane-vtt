@@ -47,6 +47,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/spider_battle.mp3',
     icon: Icons.bug_report,
   ),
+  VttAudioTrack(
+    id: 'acqua_sotterranea',
+    label: 'Acqua sotterranea',
+    asset: 'assets/audio/acqua_sotterranea.mp3',
+    icon: Icons.water,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
