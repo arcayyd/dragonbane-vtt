@@ -1024,6 +1024,11 @@ const Map<String, SceneConfig> sceneRegistry = {
         directions: [],
         gmActions: [
           DirectionButtonData(
+            label: "Fight Guardiano",
+            targetSceneIndex: 11,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
             label: "Sali al primo piano",
             targetSceneIndex: 7,
             icon: Icons.arrow_upward,

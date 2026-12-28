@@ -1704,6 +1704,10 @@ class _SubMapViewState extends State<SubMapView> {
                       _showGmStatblockImageDialog(context, "RAGNETTO (SOLO GM)", "assets/images/ragnetti_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight ragni giganti") {
                       _showGmStatblockImageDialog(context, "RAGNO GIGANTE (SOLO GM)", "assets/images/ragni_giganti_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight guardiano") {
+                      VttAudioService.instance.ensureTrackById('fight_scheletro');
+                      syncService.setActiveMusicTrack('fight_scheletro');
+                      _showGmStatblockImageDialog(context, "GUARDIANO NON-MORTO (SOLO GM)", "assets/images/guardiano_statblock.jpg");
                     } else if (actionLabel != null && (actionLabel.toLowerCase() == "fight agra" || actionLabel.toLowerCase() == "chiudi agra")) {
                       if (room.revealedHandouts['show_agra_handout'] == 1) {
                         syncService.hideHandout('show_agra_handout');

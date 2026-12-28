@@ -105,6 +105,13 @@ const List<VttAudioTrack> vttAudioTracks = [
     icon: Icons.door_front_door,
     group: 'Guglia del Troll',
   ),
+  VttAudioTrack(
+    id: 'fight_scheletro',
+    label: 'Fight scheletro',
+    asset: 'assets/audio/fight_scheletro.mp3',
+    icon: Icons.security,
+    group: 'Guglia del Troll',
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
