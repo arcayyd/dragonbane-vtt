@@ -65,6 +65,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/fight_bestiale.mp3',
     icon: Icons.waves,
   ),
+  VttAudioTrack(
+    id: 'profezie',
+    label: 'Profezie',
+    asset: 'assets/audio/profezie.mp3',
+    icon: Icons.auto_awesome,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
