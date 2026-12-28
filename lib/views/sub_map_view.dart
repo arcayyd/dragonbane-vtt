@@ -1668,6 +1668,7 @@ class _SubMapViewState extends State<SubMapView> {
                         syncService.revealHandout('show_ambrosius_handout');
                       }
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("fight matriarca")) {
+                      VttAudioService.instance.ensureTrackById('fight_saakshal');
                       _showGmStatblockImagesDialog(
                         context,
                         "IL RAGNO MATRIARCA SAAK'SHAL (SOLO GM)",

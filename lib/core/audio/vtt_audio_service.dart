@@ -29,6 +29,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/tema_saakshal.mp3',
     icon: Icons.music_note,
   ),
+  VttAudioTrack(
+    id: 'fight_saakshal',
+    label: 'Fight Saak’shal',
+    asset: 'assets/audio/fight_saakshal.mp3',
+    icon: Icons.whatshot,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
