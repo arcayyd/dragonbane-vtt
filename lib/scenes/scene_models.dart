@@ -187,6 +187,9 @@ class SceneData {
   /// Secret GM-only action buttons (e.g. "Mostra vista valle", "Mostra arpie").
   final List<DirectionButtonData> gmActions;
 
+  /// Optional audio track id for this specific scene (overrides location default).
+  final String? musicTrackId;
+
   const SceneData({
     this.backgroundAsset,
     this.overlay,
@@ -200,6 +203,7 @@ class SceneData {
     this.mapPins = const [],
     this.directions = const [],
     this.gmActions = const [],
+    this.musicTrackId,
   });
 }
 
@@ -216,6 +220,9 @@ class SceneConfig {
   /// Default animated overlay for all scenes in this location.
   final SceneOverlay defaultOverlay;
 
+  /// Optional default audio track id for scenes in this location.
+  final String? defaultMusicTrackId;
+
   /// Ordered list of scenes. Index matches revealedHandouts[mapId] value.
   final List<SceneData> scenes;
 
@@ -223,6 +230,7 @@ class SceneConfig {
     required this.mapId,
     required this.defaultBackground,
     this.defaultOverlay = SceneOverlay.none,
+    this.defaultMusicTrackId,
     required this.scenes,
   });
 
@@ -231,5 +239,9 @@ class SceneConfig {
   SceneData? sceneAt(int index) {
     if (index < 0 || index >= scenes.length) return null;
     return scenes[index];
+  }
+
+  String? effectiveMusicTrackId(int index) {
+    return sceneAt(index)?.musicTrackId ?? defaultMusicTrackId;
   }
 }

@@ -23,6 +23,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/dungeon.mp3',
     icon: Icons.castle,
   ),
+  VttAudioTrack(
+    id: 'tema_saakshal',
+    label: 'Tema Saak’shal',
+    asset: 'assets/audio/tema_saakshal.mp3',
+    icon: Icons.music_note,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
@@ -44,9 +50,24 @@ class VttAudioService extends ChangeNotifier {
       if (!window.__vttAudio) {
         window.__vttAudio = new Audio();
         window.__vttAudio.loop = true;
+        window.__vttAudio.onerror = function(e) {
+          console.warn('Audio load/playback error:', e);
+        };
       }
       '''
     ]);
+  }
+
+  /// Starts [trackId] in loop if it is not already the active track.
+  /// If it is already playing, keeps playing from the current position.
+  void ensureTrackById(String trackId) {
+    if (_currentTrack?.id == trackId) return;
+    for (final track in vttAudioTracks) {
+      if (track.id == trackId) {
+        playTrack(track);
+        return;
+      }
+    }
   }
 
   void toggleTrack(VttAudioTrack track) {

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../core/audio/vtt_audio_service.dart';
 import '../core/sync/sync_interface.dart';
 import '../core/theme.dart';
 import '../models/character.dart';
@@ -37,6 +38,7 @@ class _SubMapViewState extends State<SubMapView> {
   final Map<String, Offset> _npcHandoutOffsets = {};
   final Map<String, Offset> _cavernaPinDragDeltas = {};
   bool _wasHandoutShowing = true;
+  String? _lastAudioSceneKey;
 
   @override
   void initState() {
@@ -1486,6 +1488,20 @@ class _SubMapViewState extends State<SubMapView> {
     Widget bodyWidget = mapLayout;
     final sceneConfig = sceneRegistry[widget.subMapId];
     final currentScene = sceneConfig?.sceneAt(sceneIndex);
+
+    if (syncService.isGm && sceneConfig != null) {
+      final sceneAudioKey = '${widget.subMapId}:$sceneIndex';
+      if (_lastAudioSceneKey != sceneAudioKey) {
+        _lastAudioSceneKey = sceneAudioKey;
+        final trackId = sceneConfig.effectiveMusicTrackId(sceneIndex);
+        if (trackId != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            VttAudioService.instance.ensureTrackById(trackId);
+          });
+        }
+      }
+    }
     final int maxSceneIndex = (sceneConfig?.scenes.length ?? 1) - 1;
     final showHandout = currentScene?.showCinematic == true && currentScene?.subMapAsset == null;
 

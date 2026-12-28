@@ -1265,6 +1265,7 @@ const Map<String, SceneConfig> sceneRegistry = {
     mapId: 'caverna_oracolo',
     defaultBackground: 'assets/images/caverna_oracolo_ingresso.jpg',
     defaultOverlay: SceneOverlay.none,
+    defaultMusicTrackId: 'tema_saakshal',
     scenes: [
       // Scene 0: 1. INGRESSO
       SceneData(
