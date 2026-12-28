@@ -1028,6 +1028,11 @@ const Map<String, SceneConfig> sceneRegistry = {
             icon: Icons.arrow_upward,
           ),
           DirectionButtonData(
+            label: "Torna alla Porta di Ferro (#7)",
+            targetSceneIndex: 12,
+            icon: Icons.door_front_door,
+          ),
+          DirectionButtonData(
             label: "Torna al tetto",
             targetSceneIndex: 10,
             icon: Icons.arrow_upward,
@@ -1042,25 +1047,29 @@ const Map<String, SceneConfig> sceneRegistry = {
 
       // Scene 12: 7. PORTA DI FERRO
       SceneData(
-        backgroundAsset: 'assets/images/guglia_troll_griglia_cripta.jpg',
+        backgroundAsset: 'assets/images/guglia_troll_porta_ferro.jpg',
         gmNotes: GmNotesData(
           sectionTitle: "GUGLIA DEL TROLL - 7. PORTA DI FERRO",
           readAloud:
               "7. PORTA DI FERRO\n"
-              "In fondo alla breve scala a chiocciola sotto il portello del salone, un’imponente porta di ferro rinforzata sbarra l’accesso alla cripta sotterranea.",
+              "Una porta di ferro nero blocca la via. La serratura è a forma di testa di drago stilizzata.",
           bodyText:
-              "✦ Apertura dall'esterno: La porta è chiusa a chiave (la chiave si trova nel nido delle arpie sul tetto #6). "
-              "Può essere aperta con la chiave o con la magia (BLOCCA/SBLOCCA, oppure DISPERDERE + BLOCCA/SBLOCCA come fa Harga), oppure sfondata (100 PF, valore di armatura 20).\n\n"
-              "✦ Attenzione: Appena i personaggi entrano nella Cripta (#8), la porta di ferro si richiude alle loro spalle e non ha serratura dal lato interno.",
+              "✦ La Porta di Ferro: Fatta con il ferro caduto dal cielo. Può essere aperta con la chiave nel Nido delle Arpie (#6). "
+              "La serratura è magica e serve DISPERDERE di livello di potere 3 prima di scassinarla o di usare BLOCCA/SBLOCCA. "
+              "Sfondarla è molto difficile (100 PF, valore di armatura 20).\n\n"
+              "✦ Fuoco di Drago: Qualunque attacco alla porta o tentativo fallito di scassinarla attiva una PALLA DI FUOCO "
+              "(livello di potere 2, danno 3D6) che viene sparata dalla bocca del drago.\n\n"
+              "✦ EST: Porta verso la Cripta (#8). Dalla parte opposta è buio pesto.\n\n"
+              "✦ SU: Scala a chiocciola verso il Salone (#2).",
         ),
         directions: [
           DirectionButtonData(
-            label: "Entra nella Cripta (#8)",
+            label: "Apri",
             targetSceneIndex: 11,
-            icon: Icons.arrow_forward,
+            icon: Icons.lock_open,
           ),
           DirectionButtonData(
-            label: "Torna al Salone (#2)",
+            label: "SU: Salone (#2)",
             targetSceneIndex: 1,
             icon: Icons.arrow_upward,
           ),
