@@ -77,6 +77,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/downtime.mp3',
     icon: Icons.local_fire_department,
   ),
+  VttAudioTrack(
+    id: 'gilberds_theme',
+    label: "Gilberd's Theme",
+    asset: 'assets/audio/gilberds_theme.mp3',
+    icon: Icons.explore,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
