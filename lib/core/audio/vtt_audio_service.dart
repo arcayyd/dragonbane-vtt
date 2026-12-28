@@ -71,6 +71,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     asset: 'assets/audio/profezie.mp3',
     icon: Icons.auto_awesome,
   ),
+  VttAudioTrack(
+    id: 'downtime',
+    label: 'Downtime',
+    asset: 'assets/audio/downtime.mp3',
+    icon: Icons.local_fire_department,
+  ),
 ];
 
 /// Local-only singleton audio manager for the GM using HTML5 Audio on web.
