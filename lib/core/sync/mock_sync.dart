@@ -463,20 +463,6 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
   }
 
   @override
-  Future<void> setActiveMusicTrack(String? trackId) async {
-    if (_currentRoom == null || !_isGm) return;
-    final code = _currentRoom!.roomCode;
-    final room = _serverRooms[code]!;
-    if (room.activeMusicTrackId == trackId) return;
-
-    final updatedRoom = trackId == null
-        ? room.copyWith(clearActiveMusicTrack: true)
-        : room.copyWith(activeMusicTrackId: trackId);
-    _serverRooms[code] = updatedRoom;
-    _broadcastRoomChange(code);
-  }
-
-  @override
   Future<void> hideHandout(String mapId) async {
     if (_currentRoom == null || !_isGm) return;
     final code = _currentRoom!.roomCode;
