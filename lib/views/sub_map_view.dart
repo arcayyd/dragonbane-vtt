@@ -3330,59 +3330,135 @@ class _SubMapViewState extends State<SubMapView> {
   }
 
   void _showGmStatblockImagesDialog(BuildContext context, String title, List<String> assetPaths) {
+    final verticalController = ScrollController();
+    final horizontalController = ScrollController();
+    double zoom = 1.0;
+
     showDialog(
       context: context,
       builder: (ctx) {
-        return AlertDialog(
-          backgroundColor: const Color(0xff1b1714),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(color: VttTheme.accent, width: 1.5),
-          ),
-          title: Row(
-            children: [
-              const Icon(Icons.warning_amber_rounded, color: VttTheme.accent, size: 22),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: GoogleFonts.cinzel(
-                    color: VttTheme.accent,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.1,
-                  ),
-                ),
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            final screenSize = MediaQuery.of(ctx).size;
+            final double dialogWidth = min(820.0, screenSize.width * 0.85);
+            final double dialogHeight = min(680.0, screenSize.height * 0.75);
+            final double imageWidth = (dialogWidth - 24) * zoom;
+
+            return AlertDialog(
+              backgroundColor: const Color(0xff1b1714),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: const BorderSide(color: VttTheme.accent, width: 1.5),
               ),
-            ],
-          ),
-          content: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 660, maxHeight: 650),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+              title: Row(
                 children: [
-                  for (int i = 0; i < assetPaths.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 12),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(assetPaths[i], fit: BoxFit.contain),
+                  const Icon(Icons.warning_amber_rounded, color: VttTheme.accent, size: 22),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: GoogleFonts.cinzel(
+                        color: VttTheme.accent,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.1,
+                      ),
                     ),
-                  ],
+                  ),
                 ],
               ),
-            ),
-          ),
-          actions: [
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx),
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
-              child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
-            ),
-          ],
+              content: SizedBox(
+                width: dialogWidth,
+                height: dialogHeight,
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.zoom_in, color: VttTheme.accent, size: 18),
+                        const SizedBox(width: 6),
+                        const Text("Zoom", style: TextStyle(color: VttTheme.textMuted, fontSize: 12)),
+                        Expanded(
+                          child: Slider(
+                            value: zoom,
+                            min: 1.0,
+                            max: 2.5,
+                            divisions: 15,
+                            activeColor: VttTheme.accent,
+                            inactiveColor: Colors.white24,
+                            onChanged: (val) => setDialogState(() => zoom = val),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 44,
+                          child: Text(
+                            "${(zoom * 100).round()}%",
+                            style: const TextStyle(color: VttTheme.textMuted, fontSize: 12),
+                            textAlign: TextAlign.right,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Divider(color: Colors.white12, height: 8),
+                    Expanded(
+                      child: Scrollbar(
+                        controller: verticalController,
+                        thumbVisibility: true,
+                        child: SingleChildScrollView(
+                          controller: verticalController,
+                          child: Scrollbar(
+                            controller: horizontalController,
+                            thumbVisibility: zoom > 1.0,
+                            notificationPredicate: (n) => n.depth == 1,
+                            child: SingleChildScrollView(
+                              controller: horizontalController,
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                                width: imageWidth,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    for (int i = 0; i < assetPaths.length; i++) ...[
+                                      if (i > 0) const SizedBox(height: 12),
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: Image.asset(
+                                          assetPaths[i],
+                                          width: imageWidth,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                if (zoom > 1.0)
+                  TextButton(
+                    onPressed: () => setDialogState(() => zoom = 1.0),
+                    child: const Text("RESET ZOOM", style: TextStyle(color: VttTheme.accent)),
+                  ),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
+                  child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
+                ),
+              ],
+            );
+          },
         );
       },
-    );
+    ).then((_) {
+      verticalController.dispose();
+      horizontalController.dispose();
+    });
   }
 
   void _showProfezieOracoloDialog(BuildContext context) {
