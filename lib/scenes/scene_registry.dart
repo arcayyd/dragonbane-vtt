@@ -1878,4 +1878,537 @@ const Map<String, SceneConfig> sceneRegistry = {
       ),
     ],
   ),
+  'tempio_fiamma_purpurea': SceneConfig(
+    mapId: 'tempio_fiamma_purpurea',
+    defaultBackground: 'assets/images/tempio_fiamma_dintorni.jpg',
+    defaultOverlay: SceneOverlay.none,
+    scenes: [
+      // Scene 0: 0. DINTORNI DEL TEMPIO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_dintorni.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 0. DINTORNI DEL TEMPIO",
+          readAloud:
+              "0. DINTORNI DEL TEMPIO\n"
+              "Un sentiero polveroso si snoda tra i boschi fino a scorgere, su un’altura oltre le fronde, le rovine maestose del Tempio della Fiamma Purpurea.",
+          bodyText:
+              "✦ Incontro con i Cultisti Demoniaci (pag. 48): Un gruppo di cultisti, tanti quanti i personaggi, stanno scappando dal tempio. Ce n’erano altri 5: uno è morto a causa della botola nella Sala dell’Altare (#5) e tre hanno attraversato il Portale (#11), ma uno non è mai tornato mentre gli altri due sono tornati corrotti e hanno ucciso uno dei compagni prima che potesse fuggire.\n"
+              "I sopravvissuti sono feriti, terrorizzati e disperati. Hanno perso molte torce e razioni di cibo e vogliono soltanto uscire dal tempio. Tutti indossano tuniche nere.\n"
+              "Uno di loro ha la chiave che apre la porta verso la scalinata nella Sala delle Guardie (#6). Sanno che nel tempio dovrebbe esserci una maschera d’osso che protegge dall’influenza demoniaca. Non sono necessariamente ostili se i PG si dimostrano amichevoli; potrebbero persino rivelare che anche Annabella, a Orlo, è un membro del culto.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Verso il tempio",
+            targetSceneIndex: 1,
+            icon: Icons.arrow_forward,
+          ),
+          DirectionButtonData(
+            label: "Fight cultisti",
+            targetSceneIndex: 0,
+            icon: Icons.warning_amber_rounded,
+          ),
+        ],
+      ),
+      // Scene 1: 1. FUORI DAL TEMPIO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_esterno.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 1. FUORI DAL TEMPIO",
+          narrative:
+              "Il Tempio della Fiamma Purpurea, chiamato Korash-Bal nell’antica lingua, è un santuario demoniaco risalente al regno di Sathmog (pag. 6). "
+              "Per secoli è rimasto abbandonato e coperto di vegetazione nel Boscomagno. Al suo interno, però, si trova ancora un portale socchiuso verso il mondo di Sathmog, e i cultisti demoniaci non sono gli unici alla ricerca dei suoi segreti.\n\n"
+              "✦ La Situazione: I personaggi possono sentir parlare del famoso Tempio della Fiamma Purpurea a Orlo. Il suo nome deriva dai murali delle pareti esterne, ma quasi nessuno ha oltrepassato i suoi cancelli. "
+              "Si dice che contenga immensi tesori e conoscenze proibite, e che sia custodito da un male antico. Questo è un possibile luogo per nascondere un pezzo della statuetta draconica (pag. 8), che in questo caso può essere trovata nel Regno Demoniaco (#12).\n\n"
+              "Di recente, Sathmog ha inviato un gruppo di cultisti a perquisire il tempio. Se state giocando Il Segreto dell’Imperatore Drago, il loro obiettivo è trovare i pezzi della statuetta, altrimenti stanno semplicemente cercando conoscenze perdute. "
+              "Tre cultisti hanno attraversato il portale nelle viscere del tempio, mentre gli altri sono rimasti fuori in preda al terrore. Quando due di loro sono tornati dal regno demoniaco, orribilmente corrotti, gli altri sono fuggiti lasciandoli indietro nella stanza più interna del tempio.\n\n"
+              "L’influenza demoniaca dell’altro mondo ha anche causato una caotica e innaturale crescita in animali e piante, dentro e attorno al tempio. Le porte sono aperte, ma si può scalare il muro per accedere al Giardino di Erbe (#4) se i personaggi ispezionano l’area circostante.\n\n"
+              "✦ Lasciare il Tempio?: Se i personaggi lasciano il tempio per eseguire un riposo lungo, tira un D6 per ogni periodo sulla tabella di pag. 107 del Manuale Base.",
+          readAloud:
+              "1. FUORI DAL TEMPIO\n"
+              "Il tempio, in pietra, è grande e imponente, ma diroccato. Le torri e le guglie sono crollate e buona parte dell’edificio è ricoperto da un’abbondante vegetazione dominata da enormi rovi con spine impressionanti. "
+              "Il portone di pietra è leggermente aperto. Sui muri ai lati del cancello si possono notare i resti di murali con motivi a fiamme viola.",
+          bodyText:
+              "✦ NORD: Portone di pietra aperto verso il Vestibolo (#2).\n\n"
+              "✦ NORD-OVEST: Un muro crollato ricoperto da enormi rovi, oltre i quali si scorgono degli alberi. Arrampicarsi sul muro richiede un tiro di ACROBAZIA con un favore, ma i rovi sono vivi e attaccheranno i personaggi (Rovo Assassino). Dall’altro lato del muro c’è il Giardino di Erbe (#4).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "NORD: Vestibolo (#2)",
+            targetSceneIndex: 2,
+            icon: Icons.arrow_upward,
+          ),
+          DirectionButtonData(
+            label: "NORD-OVEST: Giardino di Erbe (#4)",
+            targetSceneIndex: 4,
+            icon: Icons.north_west,
+          ),
+          DirectionButtonData(
+            label: "SUD: Dintorni del Tempio (#0)",
+            targetSceneIndex: 0,
+            icon: Icons.south,
+          ),
+        ],
+      ),
+      // Scene 2: 2. VESTIBOLO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_vestibolo.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 2. VESTIBOLO",
+          readAloud:
+              "2. VESTIBOLO\n"
+              "Un grande vestibolo dall’alto soffitto è dominato da grossi pilastri esagonali di pietra. "
+              "La luce fioca che proviene dall’esterno illumina pezzi di murali raffiguranti un paesaggio illuminato da un sole viola in cui mostri demoniaci riducono a brandelli dei draghi abbattuti.",
+          bodyText:
+              "✦ Evento Casuale: Tira un D12 sulla tabella di pag. 48 per ogni intervallo completo passato qui.\n\n"
+              "✦ NORD: Un doppio portone di pietra leggermente aperto conduce alla Sala dell’Altare (#5).\n\n"
+              "✦ OVEST: Breve corridoio verso il Giardino (#3), dal quale entra la luce.\n\n"
+              "✦ SUD: Portone di pietra aperto che conducono Fuori dal Tempio (#1).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Evento Casuale (1D12)",
+            targetSceneIndex: 2,
+            icon: Icons.casino,
+          ),
+          DirectionButtonData(
+            label: "NORD: Sala dell'Altare (#5)",
+            targetSceneIndex: 5,
+            icon: Icons.arrow_upward,
+          ),
+          DirectionButtonData(
+            label: "OVEST: Giardino (#3)",
+            targetSceneIndex: 3,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "SUD: Fuori dal Tempio (#1)",
+            targetSceneIndex: 1,
+            icon: Icons.south,
+          ),
+        ],
+      ),
+      // Scene 3: 3. GIARDINO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_giardino.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 3. GIARDINO",
+          readAloud:
+              "3. GIARDINO\n"
+              "Un grande giardino senza un tetto. È incolto e ricoperto di enormi rovi, alberi ornamentali in fiore ed erbacce lungo i sentieri. Il profumo dei fiori è rassicurante.",
+          bodyText:
+              "✦ Mirtilli Giganti: Su cespugli di mirtilli alti fino alle ginocchia crescono 4D6 bacche grandi quanto un occhio. Ogni mirtillo è un oggetto minuscolo, ma conta come un pasto intero. Chiunque li mangi, però, diventa un po’ stordito e subisce la condizione Disorientato.\n\n"
+              "✦ Evento Casuale: Tira un D12 sulla tabella di pag. 48 per ogni intervallo completo passato qui.\n\n"
+              "✦ OVEST: Un’apertura verso il Giardino di Erbe (#4) è nascosta dietro dei graticci coperti di rampicanti. Può essere scoperta se i personaggi guardano in quel punto esatto o superano un tiro di LOCALIZZARE.\n\n"
+              "✦ NORD-EST: Doppio portone di legno, mezzo rotto, verso la Sala dell’Altare (#5).\n\n"
+              "✦ SUD-EST: Breve corridoio verso il Vestibolo (#2).\n\n"
+              "✦ NORD: Un’apertura verso un breve corridoio che conduce alla Sala delle Guardie (#6), nascosta dietro i rovi. Può essere scoperta se i personaggi guardano in quel punto esatto o superano un tiro di LOCALIZZARE.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Mostra Hafarmal",
+            targetSceneIndex: 3,
+            icon: Icons.person,
+          ),
+          DirectionButtonData(
+            label: "Evento Casuale (1D12)",
+            targetSceneIndex: 3,
+            icon: Icons.casino,
+          ),
+          DirectionButtonData(
+            label: "OVEST (Segreto): Giardino di Erbe (#4)",
+            targetSceneIndex: 4,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "NORD-EST: Sala dell'Altare (#5)",
+            targetSceneIndex: 5,
+            icon: Icons.north_east,
+          ),
+          DirectionButtonData(
+            label: "SUD-EST: Vestibolo (#2)",
+            targetSceneIndex: 2,
+            icon: Icons.south_east,
+          ),
+          DirectionButtonData(
+            label: "NORD (Segreto): Sala delle Guardie (#6)",
+            targetSceneIndex: 6,
+            icon: Icons.north,
+          ),
+        ],
+      ),
+      // Scene 4: 4. GIARDINO DI ERBE
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_giardino_erbe.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 4. GIARDINO DI ERBE",
+          readAloud:
+              "4. GIARDINO DI ERBE\n"
+              "Una piccola parte del giardino è nascosta dietro a muretti e graticci coperti di vegetazione. "
+              "È dominato da piante rigogliose, erbe e spezie, dove ronzano i bombi. Una persona vestita con i colori della natura sta strappando le erbacce.",
+          bodyText:
+              "✦ Hafarmal: La persona è Hafarmal, un vecchio elfo che è venuto in questo giardino per sfruttare il potere di crescita che fuoriesce dal portale. Il tabacco che coltiva è particolarmente forte.\n"
+              "È vestito con abiti dei colori della natura, compresi tunica e mantello. Ha una voce roca e fuma in continuazione la pipa. Senza saperlo, i suoi occhi sono diventati completamente neri a causa della sua vicinanza al portale. "
+              "Può guarire i personaggi feriti e conosce il passaggio segreto nel muro nord del Giardino (#3).\n"
+              "Hafarmal ha incontrato i cultisti e non apprezza che abbiano disturbato la sua pace. È a conoscenza del portale nel sotterraneo (#11) e sa come chiuderlo, ma vuole che resti aperto. Si può fargli cambiare idea superando un tiro di PERSUADERE.\n"
+              "• Statistiche Hafarmal: Mov 10 | Danno Bonus — | PF 12 | Armatura — | PV 15 | Abilità: Animismo 13, Mentalismo 16, Miti e Leggende 14, Sopravvivenza 15 | Incantesimi: Caduta Lenta, Cinguettio, Percepire la Magia, Schicchera, Disperdere, Fortepugno, Levitare, Lungosguardo, Sussurri Animali, Trattare Ferite, Telepatia | Armi: bastone (abilità 12, danno D8).\n\n"
+              "✦ SUD-OVEST: Il muro è danneggiato e ricoperto da rampicanti che possono essere scalati per uscire dal tempio (#1).\n\n"
+              "✦ EST: Apertura coperta di vegetazione verso il Giardino (#3).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Mostra Hafarmal",
+            targetSceneIndex: 4,
+            icon: Icons.person,
+          ),
+          DirectionButtonData(
+            label: "SUD-OVEST: Fuori dal Tempio (#1)",
+            targetSceneIndex: 1,
+            icon: Icons.south_west,
+          ),
+          DirectionButtonData(
+            label: "EST: Giardino (#3)",
+            targetSceneIndex: 3,
+            icon: Icons.east,
+          ),
+        ],
+      ),
+      // Scene 5: 5. SALA DELL'ALTARE
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_sala_altare.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 5. SALA DELL'ALTARE",
+          readAloud:
+              "5. SALA DELL’ALTARE\n"
+              "Un passaggio si apre verso una grande stanza spaziosa dal soffitto a cupola. Un altare si innalza a nord. "
+              "L’aria ha un odore secco e polveroso e la luce scende da un’apertura al centro della cupola, attraverso la quale dei rampicanti si sono fatti strada.",
+          bodyText:
+              "✦ Botola: Nel passaggio a sud c’è una botola leggermente aperta. I personaggi la notano se esaminano il pavimento oppure se si muovono stando attenti e superano un tiro di LOCALIZZARE. Chi ci cade dentro subisce 3D6 danni contundenti e finisce nella Fossa Sacrificale (#7).\n\n"
+              "✦ L’Altare è stato scolpito da un blocco di pietra nero-verdastra. I rilievi ai lati mostrano demoni e draghi che combattono sotto un sole viola.\n\n"
+              "✦ La Maschera d’Osso: Se i quattro soli nell’altare, uno per ogni lato, sono premuti allo stesso tempo, si apre uno scomparto nascosto. I personaggi notano che i soli possono essere premuti se provano a farlo oppure se esaminano l’altare e superano un tiro di LOCALIZZARE. "
+              "Nello scomparto c’è una spaventosa maschera fatta d’osso ingiallito, che protegge chi la indossa con PROTEZIONE (livello di potere 2) e PERMANENZA. Risucchia PV dal suo portatore, che deve anche eseguire un tiro di VOL per poterla togliere. Si può provare una sola volta per periodo.\n\n"
+              "✦ Gong: Appeso sul muro ovest c’è un gong di ottone ossidato. Colpirlo può attirare cultisti o mostri erranti: tira sulla Tabella degli Eventi Casuali.\n\n"
+              "✦ Evento Casuale: Tira un D12 sulla tabella di pag. 48 per ogni intervallo completo passato qui.\n\n"
+              "✦ SUD: Doppio portone di pietra mezzo aperto verso il Vestibolo (#2).\n\n"
+              "✦ EST: Porta stretta verso una scala a chiocciola consumata che scende nella Sala a Volta (#8).\n\n"
+              "✦ SUD-OVEST: Doppio portone di legno mezzo rotto verso il Giardino (#3).\n\n"
+              "✦ OVEST: Porta di ferro verso la Sala delle Guardie (#6).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Evento Casuale (1D12)",
+            targetSceneIndex: 5,
+            icon: Icons.casino,
+          ),
+          DirectionButtonData(
+            label: "Caduta Botola: Fossa Sacrificale (#7)",
+            targetSceneIndex: 7,
+            icon: Icons.arrow_downward,
+          ),
+          DirectionButtonData(
+            label: "SUD: Vestibolo (#2)",
+            targetSceneIndex: 2,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "EST: Scala -> Sala a Volta (#8)",
+            targetSceneIndex: 8,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "SUD-OVEST: Giardino (#3)",
+            targetSceneIndex: 3,
+            icon: Icons.south_west,
+          ),
+          DirectionButtonData(
+            label: "OVEST: Sala delle Guardie (#6)",
+            targetSceneIndex: 6,
+            icon: Icons.west,
+          ),
+        ],
+      ),
+      // Scene 6: 6. SALA DELLE GUARDIE
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_sala_guardie.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 6. SALA DELLE GUARDIE",
+          readAloud:
+              "6. SALA DELLE GUARDIE\n"
+              "Uno spazio circoscritto e buio, con un alto soffitto e un forte odore di ferro e ruggine. Dei rampicanti sono entrati dalle crepe nei muri.",
+          bodyText:
+              "✦ Scheletro: I resti di una grande bestia a sei zampe sono legati a un muro con manette e spesse catene. Superare un tiro di SAPIENZA ANIMALE suggerisce che lo scheletro non appartiene a un animale del mondo conosciuto. I personaggi non hanno mai visto nulla del genere.\n\n"
+              "✦ Evento Casuale: Tira un D12 sulla tabella di pag. 48 per ogni intervallo completo passato qui.\n\n"
+              "✦ Lampada a Olio: Una lampada a olio è rovesciata sul pavimento, ma è ancora mezza piena e può essere accesa.\n\n"
+              "✦ EST: Porta di ferro verso la Sala dell’Altare (#5).\n\n"
+              "✦ SUD: Breve corridoio verso il Giardino (#3).\n\n"
+              "✦ OVEST: Una porta chiusa a chiave verso una stretta scala a chiocciola che scende all’Incrocio (#9). La porta può essere scassinata o sfondata (valore di armatura 10, 30 PF). Uno dei cultisti ha la chiave.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Evento Casuale (1D12)",
+            targetSceneIndex: 6,
+            icon: Icons.casino,
+          ),
+          DirectionButtonData(
+            label: "EST: Sala dell'Altare (#5)",
+            targetSceneIndex: 5,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "SUD: Giardino (#3)",
+            targetSceneIndex: 3,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "OVEST: Scala -> Incrocio (#9)",
+            targetSceneIndex: 9,
+            icon: Icons.west,
+          ),
+        ],
+      ),
+      // Scene 7: 7. FOSSA SACRIFICALE
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_scalinata.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 7. FOSSA SACRIFICALE",
+          readAloud:
+              "7. FOSSA SACRIFICALE\n"
+              "Una fossa scura con pareti rozzamente scavate nella pietra. Numerosi scheletri umanoidi in diversi stadi di decomposizione sono sparsi a terra, ma si muovono. Un cadavere recente è steso al centro della fossa. L’aria puzza di morte.",
+          bodyText:
+              "✦ Scheletri: Gli scheletri sono stati rianimati con l’apertura del portale. Sono resti di sacrifici umani che gli antichi cultisti gettavano nella fossa al termine delle loro cerimonie presso l’altare. "
+              "Quando i morti parlano al gruppo, i personaggi devono tirare su VOL per resistere alla paura. Gli scheletri sono coscienti, infelici e rancorosi, e vogliono che il tempio venga distrutto e/o che il portale venga chiuso, così da riposare in pace. Non sono ostili verso i personaggi e sanno come ottenere la maschera d’osso dall’altare.\n"
+              "(Come gli scheletri nel Manuale Base, ma coscienti e disarmati.)\n\n"
+              "✦ Cadavere: Il corpo fresco è di un cultista che è caduto incontro alla morte dalla botola. Non è tornato in vita. Possiede una spada corta, un pugnale e uno zaino con una corda e due torce.\n\n"
+              "✦ Tesori: Ricchezze pari a un tesoro si trovano tra le cianfrusaglie a terra.\n\n"
+              "✦ SU: Botola leggermente aperta verso la Sala dell’Altare (#5). Per arrampicarsi è necessaria una corda.\n\n"
+              "✦ NORD: Bassa porta di ferro verso la Sala a Volta (#8). È bloccata dalla ruggine e deve essere forzata, il che fa molto rumore. Ha un valore di armatura di 6 e 30 PF.",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Fight scheletri",
+            targetSceneIndex: 7,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
+            label: "SU (Corda): Sala dell'Altare (#5)",
+            targetSceneIndex: 5,
+            icon: Icons.arrow_upward,
+          ),
+          DirectionButtonData(
+            label: "NORD: Sala a Volta (#8)",
+            targetSceneIndex: 8,
+            icon: Icons.north,
+          ),
+        ],
+      ),
+      // Scene 8: 8. SALA A VOLTA
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_sala_volta.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 8. SALA A VOLTA",
+          readAloud:
+              "8. SALA A VOLTA\n"
+              "Un’ampia stanza buia. Colonne e basse arcate rendono difficile vedere anche con una fonte di luce. "
+              "Dell’acqua gocciola dal soffitto e forma delle pozze sulle mattonelle irregolari del pavimento. Un rumore di graffi giunge dal fondo della sala. C’è odore di animale selvaggio ed escrementi.",
+          bodyText:
+              "✦ Manticora: Una manticora si aggira nella stanza. Ingrandita e corrotta dall’energia del mondo demoniaco, è troppo grande per passare da una qualunque uscita.\n"
+              "(La manticora ha le statistiche mostrate nel Manuale Base, ma ha 56 PF e Ferocia pari al numero di personaggi meno uno, minimo 1.)\n\n"
+              "✦ EST: Una porta stretta conduce a una scala a chiocciola che sale verso la Sala dell’Altare (#5).\n\n"
+              "✦ SUD: Bassa porta di ferro verso la Fossa Sacrificale (#7). È bloccata dalla ruggine e deve essere forzata, il che fa molto rumore. Ha un valore di armatura di 6 e 30 PF.\n\n"
+              "✦ OVEST: Una porta di ferro mezza aperta conduce all’Incrocio (#9).\n\n"
+              "✦ NORD-OVEST: Un grande cancello di ferro con il rilievo di una fiamma viola conduce al Portale (#11).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Fight manticora",
+            targetSceneIndex: 8,
+            icon: Icons.warning_amber_rounded,
+          ),
+          DirectionButtonData(
+            label: "EST: Scala -> Sala dell'Altare (#5)",
+            targetSceneIndex: 5,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "SUD: Fossa Sacrificale (#7)",
+            targetSceneIndex: 7,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "OVEST: Incrocio (#9)",
+            targetSceneIndex: 9,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "NORD-OVEST: Portale (#11)",
+            targetSceneIndex: 11,
+            icon: Icons.north_west,
+          ),
+        ],
+      ),
+      // Scene 9: 9. INCROCIO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_incrocio.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 9. INCROCIO",
+          readAloud:
+              "9. INCROCIO\n"
+              "Delle catene attaccate al muro giacciono a terra. Sentite un odore muschiato, come quello di un animale selvaggio. I rampicanti si sono insinuati attraverso le crepe nella pietra lungo il muro sud.",
+          bodyText:
+              "✦ Le Catene sono perlopiù rotte, con una sola manetta intatta. La chiave giace accanto.\n\n"
+              "✦ Evento Casuale: Tira un D12 sulla tabella di pag. 48 per ogni intervallo completo passato qui.\n\n"
+              "✦ EST: Porta di ferro mezza aperta verso la Sala a Volta (#8).\n\n"
+              "✦ OVEST: Una stretta scala a chiocciola sale fino alla Sala delle Guardie (#6).\n\n"
+              "✦ NORD: Dietro alla staffa delle catene si trova una porta nascosta che conduce al Portale (#11). I personaggi possono trovarla se guardano nel punto esatto oppure se ispezionano la stanza e superano un tiro di LOCALIZZARE.\n\n"
+              "✦ SUD: Nascosta dietro i rampicanti, una porta segreta conduce alla Camera del Tesoro (#10).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Evento Casuale (1D12)",
+            targetSceneIndex: 9,
+            icon: Icons.casino,
+          ),
+          DirectionButtonData(
+            label: "EST: Sala a Volta (#8)",
+            targetSceneIndex: 8,
+            icon: Icons.east,
+          ),
+          DirectionButtonData(
+            label: "OVEST: Scala -> Sala delle Guardie (#6)",
+            targetSceneIndex: 6,
+            icon: Icons.west,
+          ),
+          DirectionButtonData(
+            label: "NORD (Segreto): Portale (#11)",
+            targetSceneIndex: 11,
+            icon: Icons.north,
+          ),
+          DirectionButtonData(
+            label: "SUD (Segreto): Camera del Tesoro (#10)",
+            targetSceneIndex: 10,
+            icon: Icons.south,
+          ),
+        ],
+      ),
+      // Scene 10: 10. CAMERA DEL TESORO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_tesoro.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 10. CAMERA DEL TESORO",
+          readAloud:
+              "10. CAMERA DEL TESORO\n"
+              "Una camera dal basso soffitto, parte del quale è crollato. Il pavimento è coperto da pietre e ghiaia.",
+          bodyText:
+              "✦ Tesoro: Tra le pietre a terra, i personaggi possono trovare ricchezze pari a tre tesori e un vecchio grimorio sgualcito contenente:\n"
+              "ACCHIAPPARE, SCHICCHERA, DISPERDERE, ANTIMAGIA, INFIAMMA, CALORE/GELO, RAFFICA DI VENTO, GETTO DI FUOCO, ONDATA e SALAMANDRA.\n\n"
+              "✦ NORD: Porta verso l’Incrocio (#9).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "NORD: Incrocio (#9)",
+            targetSceneIndex: 9,
+            icon: Icons.north,
+          ),
+        ],
+      ),
+      // Scene 11: 11. PORTALE
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_portale.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 11. PORTALE",
+          readAloud:
+              "11. PORTALE\n"
+              "Una camera ornata con murali e colonne riccamente decorate lungo le pareti. La roccia sembra quasi sciolta e semi-organica, come l’interno di un mostro fossilizzato. "
+              "Su un altare in marmo, brucia una fiamma viola. Accanto all’altare, ci sono due alte figure armate di ascia. Il muro ovest, dietro l’altare, vibra come uno specchio d’acqua.",
+          bodyText:
+              "✦ La Fiamma brucia senza essere alimentata. La luce che emana non è molto forte, ma chiunque la tocchi subisce D6 danni. Può essere spenta con DISPERDERE (livello di potere 3), chiudendo così il portale. "
+              "Se i personaggi non conoscono questo incantesimo, possono PERSUADERE Hafarmal ad aiutarli. Diversamente, il portale resterà aperto.\n\n"
+              "✦ Cultisti: Le persone vicino all’altare sono i due cultisti che hanno attraversato il portale e sono tornati. Con voci roche, chiedono se anche i personaggi sono stati chiamati da Sathmog e offrono loro l’opportunità di attraversare il portale per entrare a far parte del suo regno.\n"
+              "• Cultista Corrotto (x2): Mov 12 | Danno Bonus FOR +D4/D6 | PF 24 | Armatura 4 | Abilità: Consapevolezza 10, Rissa 12, Sfuggire 12 | Armi: ascia da battaglia (abilità 13, danno 2D8) | Robustezza Demoniaca: quando scende a 0 PF per la prima volta, si rialza nel turno successivo con D6 PF e rabbia demoniaca (+D6 danno bonus).\n\n"
+              "✦ Il Portale: Dietro all’altare, circondata da decorazioni simili alla colonna vertebrale di una bestia sconosciuta, si apre una vista ad angoli inclinati su una città semi-organica sotto un cielo purpureo che si muove con l’osservatore. È possibile attraversare il portale verso il Regno Demoniaco (#12).\n\n"
+              "✦ Murali: I dipinti sui muri mostrano delle bestie demoniache e dei sacerdoti con un’aura oscura che sacrificano dei draghi legati sotto un sole viola.\n\n"
+              "✦ SUD-EST: Porta di ferro verso la Sala a Volta (#8).\n\n"
+              "✦ SUD: Stretta porta verso l’Incrocio (#9).\n\n"
+              "✦ NORD: Portale verso il Regno Demoniaco (#12).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "SUD-EST: Sala a Volta (#8)",
+            targetSceneIndex: 8,
+            icon: Icons.south_east,
+          ),
+          DirectionButtonData(
+            label: "SUD: Incrocio (#9)",
+            targetSceneIndex: 9,
+            icon: Icons.south,
+          ),
+          DirectionButtonData(
+            label: "NORD: Portale -> Regno Demoniaco (#12)",
+            targetSceneIndex: 12,
+            icon: Icons.blur_on,
+          ),
+        ],
+      ),
+      // Scene 12: 12. REGNO DEMONIACO
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_regno_demoniaco.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 12. REGNO DEMONIACO",
+          readAloud:
+              "12. REGNO DEMONIACO\n"
+              "Un oleoso labirinto nero dalle forme semi-organiche. Due soli viola e porpora splendono in un cielo arancione, gettando la loro luce su strutture torreggianti senza muri esterni. "
+              "Ci sono troppe dimensioni, troppi angoli, troppi spigoli e una cacofonia di voci, troppo deboli per distinguere cosa dicono. Si sente un odore pungente di sangue e decomposizione.",
+          bodyText:
+              "✦ Il Regno di Sathmog: Non c’è una mappa della città del principe demoniaco, dato che la sua geometria non può essere compresa dalle creature del nostro mondo. Appena i personaggi entrano nella città demoniaca, servono diversi tiri di VOL per riuscire a uscire, e i tiri falliti hanno effetti negativi. "
+              "Anche se più persone attraversano il portale insieme, cammineranno per la città demoniaca da sole. Chi indossa la maschera d’osso presa nella Sala dell’Altare (#5) ottiene un favore ai suoi tiri. "
+              "Il tempo scorre diversamente nella città demoniaca, quindi può passarne molto nel mondo reale prima che i personaggi ritornino. Se un personaggio fallisce troppi tiri, potrebbe rimanere bloccato qui per sempre. Un personaggio che ha visitato la città di Sathmog potrebbe subire alterazioni demoniache permanenti.\n\n"
+              "✦ SUCCESSO TIRI DI VOL:\n"
+              "• Primo: Il personaggio trova qualcosa di valore. Se scegli di mettere un pezzo della statuetta draconica qui, viene trovato dal primo che supera un tiro di VOL. Altrimenti, tira un tesoro.\n"
+              "• Secondo: Il personaggio trova il portale e torna al #11.\n\n"
+              "✦ FALLIMENTO TIRI DI VOL:\n"
+              "• Primo: Il personaggio si perde. Nel mondo esterno passa un periodo.\n"
+              "• Secondo: Il personaggio vaga più a fondo nel labirinto, e passa un giorno nel mondo esterno. Il giocatore deve tirare un D6 sulla Tabella delle Alterazioni Demoniache.\n"
+              "• Terzo: Il personaggio sta per perdere sé stesso nel regno del principe demoniaco. Passa una settimana nel mondo esterno, e il giocatore deve tirare un D10 sulla Tabella delle Alterazioni Demoniache.\n"
+              "• Quarto: Il personaggio incontra il principe demoniaco Sathmog in persona e diventa parte del suo regno, per sempre.\n\n"
+              "✦ ALTERAZIONI DEMONIACHE (D6/D10):\n"
+              "• 1–4: Non accade nulla.\n"
+              "• 5–6: Gli occhi del personaggio diventano completamente neri. Aumenta permanentemente di +1 VOL (massimo 18) ma riduce di −1 tutti i livelli di abilità basate su CAR (minimo 3).\n"
+              "• 7–8: Il corpo del personaggio cresce e si allunga in modo innaturale. Aumenta permanentemente di +1 FOR (massimo 18) ma riduce di −1 tutti i livelli di abilità basate su CAR (minimo 3).\n"
+              "• 9–10: Il personaggio si fonde con la sua armatura o con i suoi abiti. Fornisce protezione naturale pari all’armatura (minimo 2) e aumenta i PF massimi dello stesso valore, ma infligge −2 a tutti i livelli di abilità basate su CAR (minimo 3).",
+        ),
+        gmActions: [
+          DirectionButtonData(
+            label: "Torna al Portale (#11)",
+            targetSceneIndex: 11,
+            icon: Icons.arrow_back,
+          ),
+        ],
+      ),
+      // Scene 13: MAPPA TEMPIO (#1–#6)
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_mappa_sopra.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "MAPPA — IL TEMPIO (#1–#6)",
+          readAloud:
+              "TEMPIO DELLA FIAMMA PURPUREA — PIANO SUPERIORE\n"
+              "Mappa tattica del tempio in superficie (zone 1–6).",
+          bodyText:
+              "✦ Navigazione Rapida GM: Clicca su un pin numerato (1–6) per aprire direttamente la relativa stanza.\n"
+              "• Usa 'MAPPA SOTTERRANEO' in basso a sinistra per vedere le zone 7–11, oppure 'TORNA ALLA SCENA' per riprendere da dove eri rimasto.",
+        ),
+      ),
+      // Scene 14: MAPPA SOTTERRANEO (#7–#11)
+      SceneData(
+        backgroundAsset: 'assets/images/tempio_fiamma_mappa_sotto.jpg',
+        gmNotes: GmNotesData(
+          sectionTitle: "MAPPA — IL SOTTERRANEO (#7–#11)",
+          readAloud:
+              "TEMPIO DELLA FIAMMA PURPUREA — IL SOTTERRANEO\n"
+              "Mappa tattica dei sotterranei del tempio (zone 7–11).",
+          bodyText:
+              "✦ Navigazione Rapida GM: Clicca su un pin numerato (7–11) per aprire direttamente la relativa stanza.\n"
+              "• Usa 'MAPPA TEMPIO' in basso a sinistra per vedere le zone 1–6, oppure 'TORNA ALLA SCENA' per riprendere da dove eri rimasto.",
+        ),
+      ),
+    ],
+  ),
 };

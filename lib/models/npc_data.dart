@@ -509,4 +509,34 @@ const List<NpcData> npcList = [
     ],
     abilities: ['Rigenerazione Troll', 'Pozioni e Veleni', 'Disperdere / Blocca-Sblocca'],
   ),
+  NpcData(
+    id: 'npc_hafarmal',
+    name: 'Hafarmal',
+    category: 'viaggi',
+    imageAsset: 'assets/images/hafarmal_portrait.jpg',
+    description:
+        "Un vecchio elfo vestito con abiti dei colori della natura, tunica e mantello. "
+        "Ha una voce roca, fuma in continuazione la pipa e i suoi occhi sono diventati completamente neri "
+        "a causa della vicinanza al portale del Tempio della Fiamma Purpurea. Può guarire i feriti e conosce il passaggio segreto del Giardino (#3).",
+    stats: [
+      'Movimento: 10',
+      'PF (Punti Ferita): 12',
+      'PV (Punti Volontà): 15',
+      'Armatura: —',
+    ],
+    skills: [
+      'Animismo: 13',
+      'Mentalismo: 16',
+      'Miti e Leggende: 14',
+      'Sopravvivenza: 15',
+    ],
+    weapons: [
+      'Bastone (Abilità: 12, Danno: D8)',
+    ],
+    abilities: [
+      'Caduta Lenta, Cinguettio, Percepire la Magia, Schicchera',
+      'Disperdere, Fortepugno, Levitare, Lungosguardo',
+      'Sussurri Animali, Trattare Ferite, Telepatia',
+    ],
+  ),
 ];

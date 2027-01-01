@@ -416,6 +416,7 @@ class MockSyncProvider extends ChangeNotifier implements VttSyncService {
     'orlo_torre': 0,
     'guglia_troll': 12,
     'caverna_oracolo': 14,
+    'tempio_fiamma_purpurea': 14,
     'cultisti_impiccati': 0,
     'cavaliere_drago': 0,
     'foresta': 0,

@@ -22,6 +22,7 @@ import '../widgets/gm_music_menu_button.dart';
 
 class SubMapView extends StatefulWidget {
   static int lastCavernaSceneIndex = 0;
+  static int lastTempioSceneIndex = 0;
   final String subMapId;
 
   const SubMapView({super.key, required this.subMapId});
@@ -37,6 +38,7 @@ class _SubMapViewState extends State<SubMapView> {
   final Set<String> _locallyClosedHandouts = {};
   final Map<String, Offset> _npcHandoutOffsets = {};
   final Map<String, Offset> _cavernaPinDragDeltas = {};
+  final Map<String, Offset> _tempioPinDragDeltas = {};
   bool _wasHandoutShowing = true;
   String? _lastAudioSceneKey;
 
@@ -93,6 +95,7 @@ class _SubMapViewState extends State<SubMapView> {
       case 'orlo_torre': return syncService.isGm ? "Torre di Zirazzia" : "Torre Antica";
       case 'guglia_troll': return "Guglia del Troll";
       case 'caverna_oracolo': return "Caverna dell'Oracolo";
+      case 'tempio_fiamma_purpurea': return "Tempio della Fiamma Purpurea";
       case 'cultisti_impiccati': return "Cultisti Impiccati";
       case 'cavaliere_drago': return "Cavaliere del Drago";
       case 'foresta': return "Foresta";
@@ -1532,6 +1535,8 @@ class _SubMapViewState extends State<SubMapView> {
             // Background image (from registry)
             if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14)
               _buildCavernaInteractiveMap(context, backgroundAsset, room, syncService)
+            else if (widget.subMapId == 'tempio_fiamma_purpurea' && (sceneIndex == 13 || sceneIndex == 14))
+              _buildTempioInteractiveMap(context, backgroundAsset, room, syncService, sceneIndex)
             else
               Image.asset(backgroundAsset, fit: BoxFit.cover),
 
@@ -1588,6 +1593,61 @@ class _SubMapViewState extends State<SubMapView> {
                 height: 540,
               ),
 
+            if (room.revealedHandouts['show_cultisti_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_cultisti_handout',
+                title: "CULTISTI DEMONIACI",
+                assetPath: 'assets/images/cultisti_demoniaci_handout.jpg',
+                width: 520,
+                height: 390,
+              ),
+
+            if (room.revealedHandouts['show_hafarmal_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_hafarmal_handout',
+                title: "HAFARMAL",
+                assetPath: 'assets/images/hafarmal_portrait.jpg',
+                width: 440,
+                height: 580,
+              ),
+
+            if (room.revealedHandouts['show_manticora_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_manticora_handout',
+                title: "MANTICORA",
+                assetPath: 'assets/images/manticora_handout.jpg',
+                width: 560,
+                height: 360,
+              ),
+
+            if (room.revealedHandouts['show_scheletri_fossa_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_scheletri_fossa_handout',
+                title: "SCHELETRI",
+                assetPath: 'assets/images/scheletri_fossa_handout.jpg',
+                width: 440,
+                height: 580,
+              ),
+
+            if (room.revealedHandouts['show_cultisti_corrotti_handout'] == 1)
+              ..._buildSharedHandoutPopupOverlay(
+                room,
+                syncService,
+                handoutKey: 'show_cultisti_corrotti_handout',
+                title: "CULTISTI CORROTTI",
+                assetPath: 'assets/images/cultisti_corrotti_handout.jpg',
+                width: 480,
+                height: 480,
+              ),
+
             // Cinematic gradient bars
             Positioned(
               top: 0, left: 0, right: 0, height: 100,
@@ -1624,30 +1684,44 @@ class _SubMapViewState extends State<SubMapView> {
                 (currentScene.directions.isNotEmpty || currentScene.gmActions.isNotEmpty))
               directionalSceneControls(
                 directions: currentScene.directions,
-                gmActions: currentScene.gmActions.map((a) {
-                  if (a.label == "Rivela Matriarca" && isMatriarcaRevealed) {
-                    return DirectionButtonData(
-                      label: "Nascondi Matriarca",
-                      targetSceneIndex: a.targetSceneIndex,
-                      icon: Icons.visibility_off,
-                    );
-                  }
-                  if (a.label == "Mostra brigante" && room.revealedHandouts['show_brigante_handout'] == 1) {
-                    return DirectionButtonData(
-                      label: "Nascondi brigante",
-                      targetSceneIndex: a.targetSceneIndex,
-                      icon: Icons.close,
-                    );
-                  }
-                  if (a.label == "Fight Agra" && room.revealedHandouts['show_agra_handout'] == 1) {
-                    return DirectionButtonData(
-                      label: "Chiudi Agra",
-                      targetSceneIndex: a.targetSceneIndex,
-                      icon: Icons.close,
-                    );
-                  }
-                  return a;
-                }).toList(),
+                gmActions: [
+                  ...currentScene.gmActions.map((a) {
+                    if (a.label == "Rivela Matriarca" && isMatriarcaRevealed) {
+                      return DirectionButtonData(
+                        label: "Nascondi Matriarca",
+                        targetSceneIndex: a.targetSceneIndex,
+                        icon: Icons.visibility_off,
+                      );
+                    }
+                    if (a.label == "Mostra brigante" && room.revealedHandouts['show_brigante_handout'] == 1) {
+                      return DirectionButtonData(
+                        label: "Nascondi brigante",
+                        targetSceneIndex: a.targetSceneIndex,
+                        icon: Icons.close,
+                      );
+                    }
+                    if (a.label == "Fight Agra" && room.revealedHandouts['show_agra_handout'] == 1) {
+                      return DirectionButtonData(
+                        label: "Chiudi Agra",
+                        targetSceneIndex: a.targetSceneIndex,
+                        icon: Icons.close,
+                      );
+                    }
+                    return a;
+                  }),
+                  if (widget.subMapId == 'tempio_fiamma_purpurea' && sceneIndex >= 1 && sceneIndex <= 12)
+                    DirectionButtonData(
+                      label: "Fight Rovi",
+                      targetSceneIndex: sceneIndex,
+                      icon: Icons.warning_amber_rounded,
+                    ),
+                  if (widget.subMapId == 'tempio_fiamma_purpurea' && sceneIndex >= 2 && sceneIndex <= 12)
+                    DirectionButtonData(
+                      label: "Fight cultisti corrotti",
+                      targetSceneIndex: sceneIndex,
+                      icon: Icons.warning_amber_rounded,
+                    ),
+                ],
                 isGm: syncService.isGm,
                 onSelectDirection: (targetIndex, {actionLabel}) {
                   if (syncService.isGm) {
@@ -1709,6 +1783,31 @@ class _SubMapViewState extends State<SubMapView> {
                       VttAudioService.instance.ensureTrackById('fight_scheletro');
                       syncService.setActiveMusicTrack('fight_scheletro');
                       _showGmStatblockImageDialog(context, "GUARDIANO NON-MORTO (SOLO GM)", "assets/images/guardiano_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight rovi") {
+                      _showGmStatblockImageDialog(context, "ROVO ASSASSINO (SOLO GM)", "assets/images/rovo_assassino_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight cultisti") {
+                      syncService.revealHandout('show_cultisti_handout');
+                      _showGmStatblockImageDialog(context, "CULTISTI DEMONIACI (SOLO GM)", "assets/images/cultisti_demoniaci_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "mostra hafarmal") {
+                      syncService.revealHandout('show_hafarmal_handout');
+                      _showGmStatblockImageDialog(context, "HAFARMAL (SOLO GM)", "assets/images/hafarmal_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight manticora") {
+                      syncService.revealHandout('show_manticora_handout');
+                      _showGmStatblockImagesDialog(
+                        context,
+                        "MANTICORA (SOLO GM)",
+                        const [
+                          "assets/images/manticora_statblock_2.jpg",
+                          "assets/images/manticora_statblock_1.jpg",
+                          "assets/images/manticora_statblock_3.jpg",
+                        ],
+                      );
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight scheletri") {
+                      syncService.revealHandout('show_scheletri_fossa_handout');
+                      _showGmStatblockImageDialog(context, "SCHELETRO DELLA FOSSA SACRIFICALE (SOLO GM)", "assets/images/scheletri_fossa_statblock.jpg");
+                    } else if (actionLabel != null && actionLabel.toLowerCase() == "fight cultisti corrotti") {
+                      syncService.revealHandout('show_cultisti_corrotti_handout');
+                      _showGmStatblockImageDialog(context, "CULTISTA CORROTTO (SOLO GM)", "assets/images/cultisti_corrotti_statblock.jpg");
                     } else if (actionLabel != null && (actionLabel.toLowerCase() == "fight agra" || actionLabel.toLowerCase() == "chiudi agra")) {
                       if (room.revealedHandouts['show_agra_handout'] == 1) {
                         syncService.hideHandout('show_agra_handout');
@@ -1720,7 +1819,11 @@ class _SubMapViewState extends State<SubMapView> {
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("foresta di ferro")) {
                       syncService.changeActiveMap('foresta');
                     } else if (actionLabel != null && actionLabel.toLowerCase().contains("evento casuale")) {
-                      _showCavernaEventoCasualeDialog(context);
+                      if (widget.subMapId == 'tempio_fiamma_purpurea') {
+                        _showTempioEventoCasualeDialog(context);
+                      } else {
+                        _showCavernaEventoCasualeDialog(context);
+                      }
                     } else {
                       syncService.changeActiveMap(widget.subMapId, sceneIndex: targetIndex);
                     }
@@ -1731,7 +1834,9 @@ class _SubMapViewState extends State<SubMapView> {
                   }
                 },
               )
-            else if (syncService.isGm && !(widget.subMapId == 'caverna_oracolo' && sceneIndex == 14))
+            else if (syncService.isGm &&
+                !(widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) &&
+                !(widget.subMapId == 'tempio_fiamma_purpurea' && (sceneIndex == 13 || sceneIndex == 14)))
               gmSceneControls(
                 sceneIndex: sceneIndex,
                 onPrev: () => syncService.hideHandout(widget.subMapId),
@@ -1774,6 +1879,96 @@ class _SubMapViewState extends State<SubMapView> {
                       side: const BorderSide(color: VttTheme.accent, width: 1.5),
                     ),
                   ),
+                ),
+              ),
+
+            if (syncService.isGm && widget.subMapId == 'tempio_fiamma_purpurea')
+              Positioned(
+                bottom: 16,
+                left: 16,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (sceneIndex == 13 || sceneIndex == 14)
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: SubMapView.lastTempioSceneIndex);
+                        },
+                        icon: const Icon(Icons.arrow_back, size: 16, color: VttTheme.accent),
+                        label: Text(
+                          "TORNA ALLA SCENA",
+                          style: GoogleFonts.cinzel(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xff1e1814).withOpacity(0.92),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            side: const BorderSide(color: VttTheme.accent, width: 1.5),
+                          ),
+                        ),
+                      ),
+                    if (sceneIndex != 13)
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          if (sceneIndex != 13 && sceneIndex != 14) {
+                            SubMapView.lastTempioSceneIndex = sceneIndex;
+                          }
+                          syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: 13);
+                        },
+                        icon: const Icon(Icons.map, size: 16, color: VttTheme.accent),
+                        label: Text(
+                          "MAPPA TEMPIO",
+                          style: GoogleFonts.cinzel(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xff1e1814).withOpacity(0.92),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            side: const BorderSide(color: VttTheme.accent, width: 1.5),
+                          ),
+                        ),
+                      ),
+                    if (sceneIndex != 14)
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          if (sceneIndex != 13 && sceneIndex != 14) {
+                            SubMapView.lastTempioSceneIndex = sceneIndex;
+                          }
+                          syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: 14);
+                        },
+                        icon: const Icon(Icons.layers, size: 16, color: VttTheme.accent),
+                        label: Text(
+                          "MAPPA SOTTERRANEO",
+                          style: GoogleFonts.cinzel(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xff1e1814).withOpacity(0.92),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            side: const BorderSide(color: VttTheme.accent, width: 1.5),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
           ],
@@ -1828,7 +2023,8 @@ class _SubMapViewState extends State<SubMapView> {
         leading: (syncService.isGm && widget.subMapId != 'villaggio_orlo' && widget.subMapId != 'overworld')
             ? IconButton(
                 icon: const Icon(Icons.arrow_back, color: VttTheme.accent),
-                tooltip: (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14)
+                tooltip: (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) ||
+                        (widget.subMapId == 'tempio_fiamma_purpurea' && (sceneIndex == 13 || sceneIndex == 14))
                     ? "Torna alla Scena Precedente"
                     : (widget.subMapId.startsWith('orlo_') || widget.subMapId.startsWith('locanda_tre_cervi'))
                         ? "Torna alla Mappa del Villaggio"
@@ -1836,6 +2032,8 @@ class _SubMapViewState extends State<SubMapView> {
                 onPressed: () {
                   if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) {
                     syncService.changeActiveMap('caverna_oracolo', sceneIndex: SubMapView.lastCavernaSceneIndex);
+                  } else if (widget.subMapId == 'tempio_fiamma_purpurea' && (sceneIndex == 13 || sceneIndex == 14)) {
+                    syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: SubMapView.lastTempioSceneIndex);
                   } else if (widget.subMapId.startsWith('orlo_') || widget.subMapId.startsWith('locanda_tre_cervi')) {
                     syncService.changeActiveMap('villaggio_orlo', sceneIndex: 2);
                   } else {
@@ -1885,6 +2083,8 @@ class _SubMapViewState extends State<SubMapView> {
                 onPressed: () {
                   if (widget.subMapId == 'caverna_oracolo' && sceneIndex == 14) {
                     syncService.changeActiveMap('caverna_oracolo', sceneIndex: SubMapView.lastCavernaSceneIndex);
+                  } else if (widget.subMapId == 'tempio_fiamma_purpurea' && (sceneIndex == 13 || sceneIndex == 14)) {
+                    syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: SubMapView.lastTempioSceneIndex);
                   } else {
                     syncService.hideHandout(widget.subMapId);
                   }
@@ -3241,6 +3441,210 @@ class _SubMapViewState extends State<SubMapView> {
     );
   }
 
+  void _showTempioEventoCasualeDialog(BuildContext context) {
+    final rng = Random();
+    int roll = rng.nextInt(12) + 1;
+    bool isRolling = true;
+    bool started = false;
+
+    String titleForRoll(int r) {
+      if (r <= 6) return "1–6: Non accade nulla.";
+      switch (r) {
+        case 7:
+          return "7: Cultisti Vaganti";
+        case 8:
+          return "8: Cultisti che Combattono";
+        case 9:
+          return "9: Attacco dei Cultisti";
+        case 10:
+          return "10: Ruggito Terrificante";
+        case 11:
+          return "11: Ragno Gigante";
+        default:
+          return "12: Rovi Assassini";
+      }
+    }
+
+    String descForRoll(int r) {
+      if (r <= 6) {
+        return "Il silenzio opprimente del tempio non viene spezzato. Nessun incontro in questo intervallo.";
+      }
+      switch (r) {
+        case 7:
+          return "I cultisti stanno scappando dal tempio quando improvvisamente si imbattono nei personaggi. Il rischio di combattere è alto, ma con loro si può ragionare.\n\n"
+              "• Cultisti Demoniaci (tanti quanti i PG): Mov 10 | PF 12 | Consapevolezza 10, Sfuggire 10 | Accetta (14, 2D6), Frombola (14, D8).\n"
+              "• Uno ha la chiave per la scalinata nella Sala delle Guardie (#6). Sanno della maschera d'osso e potrebbero rivelare che Annabella, a Orlo, è un membro del culto.";
+        case 8:
+          return "I personaggi sentono il rumore di un combattimento da una stanza adiacente. Sono dei cultisti che stanno lottando con un ragno gigante o dei rovi assassini.";
+        case 9:
+          return "I cultisti hanno trovato i personaggi e decidono di coglierli preferibilmente di sorpresa, con un attacco furtivo o un'imboscata.";
+        case 10:
+          return "I personaggi sentono il ruggito di una bestia orribile. Proviene dalla manticora nella Sala a Volta (#8). Tutti loro devono tirare su VOL per resistere alla paura.";
+        case 11:
+          return "I personaggi sono attaccati da un ragno gigante ingrandito dall'energia demoniaca (Manuale Base pag. 96).";
+        default:
+          return "Le pareti della stanza sono coperte di rovi giganti che prendono vita e attaccano un personaggio che si avvicina troppo.\n\n"
+              "• Rovo Assassino: Ferocia 2 | Taglia Grande | Mov — | PF 26 | Infiammabili (x2 fuoco) | Resistenza (1/2 perforanti/contundenti).";
+      }
+    }
+
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withOpacity(0.75),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            void triggerRoll() {
+              setDialogState(() {
+                isRolling = true;
+              });
+              int ticks = 0;
+              void step() {
+                if (!ctx.mounted) return;
+                ticks++;
+                if (ticks < 10) {
+                  setDialogState(() {
+                    roll = rng.nextInt(12) + 1;
+                  });
+                  Future.delayed(const Duration(milliseconds: 55), step);
+                } else {
+                  setDialogState(() {
+                    roll = rng.nextInt(12) + 1;
+                    isRolling = false;
+                  });
+                }
+              }
+              Future.delayed(const Duration(milliseconds: 55), step);
+            }
+
+            if (!started) {
+              started = true;
+              Future.microtask(triggerRoll);
+            }
+
+            final title = titleForRoll(roll);
+            final description = descForRoll(roll);
+            final bool isDanger = roll >= 7;
+
+            return AlertDialog(
+              backgroundColor: const Color(0xff1a1411),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: const BorderSide(color: VttTheme.accent, width: 1.5),
+              ),
+              title: Row(
+                children: [
+                  const Icon(Icons.casino, color: VttTheme.accent),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      "EVENTO CASUALE TEMPIO (1D12) — SOLO GM",
+                      style: GoogleFonts.cinzel(
+                        color: VttTheme.accent,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              content: SizedBox(
+                width: 460,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: isRolling
+                            ? const Color(0xff2a2018)
+                            : (isDanger ? const Color(0xff3b1616) : const Color(0xff182c22)),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isRolling
+                              ? VttTheme.accent
+                              : (isDanger ? const Color(0xffd9534f) : const Color(0xff4caf50)),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            "1D12 = ",
+                            style: TextStyle(color: VttTheme.textMuted, fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                          Text(
+                            "$roll",
+                            style: GoogleFonts.cinzel(
+                              color: Colors.white,
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (isRolling)
+                      const Text(
+                        "Lancio del dado in corso...",
+                        style: TextStyle(color: VttTheme.textMuted, fontStyle: FontStyle.italic),
+                      )
+                    else
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.35),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white12),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: GoogleFonts.cinzel(
+                                color: isDanger ? const Color(0xffff8a80) : const Color(0xffa5d6a7),
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              description,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13.5,
+                                height: 1.45,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton.icon(
+                  onPressed: isRolling ? null : triggerRoll,
+                  icon: const Icon(Icons.refresh, size: 16, color: VttTheme.accent),
+                  label: const Text("RITIRA D12", style: TextStyle(color: VttTheme.accent)),
+                ),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff2d221a)),
+                  child: const Text("CHIUDI", style: TextStyle(color: Colors.white)),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   List<Widget> _buildSharedHandoutPopupOverlay(
     GameRoom room,
     VttSyncService syncService, {
@@ -3732,6 +4136,148 @@ class _SubMapViewState extends State<SubMapView> {
                             height: pinSize,
                             decoration: BoxDecoration(
                               color: const Color(0xff135d52),
+                              shape: BoxShape.circle,
+                              border: Border.all(color: const Color(0xffdfc48c), width: 1.8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.75),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              pin.name,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<MapNode> _defaultTempioSopraMapNodes() {
+    return [
+      MapNode(id: 'tem_pin_1', name: '1', description: '1. Fuori dal Tempio', xPercent: 68.0, yPercent: 91.0, isGmOnly: false, targetSubMap: '1', subMapId: 'tempio_fiamma_mappa_sopra'),
+      MapNode(id: 'tem_pin_2', name: '2', description: '2. Vestibolo', xPercent: 68.5, yPercent: 75.0, isGmOnly: false, targetSubMap: '2', subMapId: 'tempio_fiamma_mappa_sopra'),
+      MapNode(id: 'tem_pin_3', name: '3', description: '3. Giardino', xPercent: 47.5, yPercent: 52.5, isGmOnly: false, targetSubMap: '3', subMapId: 'tempio_fiamma_mappa_sopra'),
+      MapNode(id: 'tem_pin_4', name: '4', description: '4. Giardino di Erbe', xPercent: 28.0, yPercent: 42.5, isGmOnly: false, targetSubMap: '4', subMapId: 'tempio_fiamma_mappa_sopra'),
+      MapNode(id: 'tem_pin_5', name: '5', description: '5. Sala dell\'Altare', xPercent: 68.5, yPercent: 39.5, isGmOnly: false, targetSubMap: '5', subMapId: 'tempio_fiamma_mappa_sopra'),
+      MapNode(id: 'tem_pin_6', name: '6', description: '6. Sala delle Guardie', xPercent: 38.0, yPercent: 24.5, isGmOnly: false, targetSubMap: '6', subMapId: 'tempio_fiamma_mappa_sopra'),
+    ];
+  }
+
+  List<MapNode> _defaultTempioSottoMapNodes() {
+    return [
+      MapNode(id: 'tem_pin_7', name: '7', description: '7. Fossa Sacrificale', xPercent: 65.5, yPercent: 76.0, isGmOnly: false, targetSubMap: '7', subMapId: 'tempio_fiamma_mappa_sotto'),
+      MapNode(id: 'tem_pin_8', name: '8', description: '8. Sala a Volta', xPercent: 65.5, yPercent: 52.0, isGmOnly: false, targetSubMap: '8', subMapId: 'tempio_fiamma_mappa_sotto'),
+      MapNode(id: 'tem_pin_9', name: '9', description: '9. Incrocio', xPercent: 39.5, yPercent: 47.5, isGmOnly: false, targetSubMap: '9', subMapId: 'tempio_fiamma_mappa_sotto'),
+      MapNode(id: 'tem_pin_10', name: '10', description: '10. Camera del Tesoro', xPercent: 38.5, yPercent: 65.0, isGmOnly: false, targetSubMap: '10', subMapId: 'tempio_fiamma_mappa_sotto'),
+      MapNode(id: 'tem_pin_11', name: '11', description: '11. Portale', xPercent: 37.5, yPercent: 19.5, isGmOnly: false, targetSubMap: '11', subMapId: 'tempio_fiamma_mappa_sotto'),
+    ];
+  }
+
+  Widget _buildTempioInteractiveMap(
+    BuildContext context,
+    String backgroundAsset,
+    GameRoom room,
+    VttSyncService syncService,
+    int sceneIndex,
+  ) {
+    final String mapSubId = sceneIndex == 13 ? 'tempio_fiamma_mappa_sopra' : 'tempio_fiamma_mappa_sotto';
+    final existingPins = room.mapNodes.where((n) => n.subMapId == mapSubId).toList();
+    final List<MapNode> pins = existingPins.isNotEmpty
+        ? existingPins
+        : (sceneIndex == 13 ? _defaultTempioSopraMapNodes() : _defaultTempioSottoMapNodes());
+
+    return InteractiveViewer(
+      minScale: 1.0,
+      maxScale: 4.0,
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 1.0,
+          child: LayoutBuilder(
+            builder: (ctx, constraints) {
+              final w = constraints.maxWidth;
+              final h = constraints.maxHeight;
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(backgroundAsset, fit: BoxFit.fill),
+                  ),
+                  ...pins.map((pin) {
+                    final delta = _tempioPinDragDeltas[pin.id] ?? Offset.zero;
+                    final left = (pin.xPercent / 100.0) * w + delta.dx;
+                    final top = (pin.yPercent / 100.0) * h + delta.dy;
+                    const double pinSize = 26.0;
+
+                    return Positioned(
+                      left: left - pinSize / 2,
+                      top: top - pinSize / 2,
+                      child: Tooltip(
+                        message: syncService.isGm
+                            ? "${pin.description} (Clicca per aprire, trascina per spostare)"
+                            : pin.description,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (!syncService.isGm) return;
+                            final targetIdx = int.tryParse(pin.targetSubMap);
+                            if (targetIdx != null) {
+                              SubMapView.lastTempioSceneIndex = targetIdx;
+                              syncService.changeActiveMap('tempio_fiamma_purpurea', sceneIndex: targetIdx);
+                            }
+                          },
+                          onPanUpdate: syncService.isGm
+                              ? (details) {
+                                  setState(() {
+                                    final current = _tempioPinDragDeltas[pin.id] ?? Offset.zero;
+                                    _tempioPinDragDeltas[pin.id] = current + details.delta;
+                                  });
+                                }
+                              : null,
+                          onPanEnd: syncService.isGm
+                              ? (_) {
+                                  final finalDelta = _tempioPinDragDeltas[pin.id] ?? Offset.zero;
+                                  final newX = ((pin.xPercent / 100.0) * w + finalDelta.dx) / w * 100.0;
+                                  final newY = ((pin.yPercent / 100.0) * h + finalDelta.dy) / h * 100.0;
+                                  final clampedX = newX.clamp(1.0, 99.0);
+                                  final clampedY = newY.clamp(1.0, 99.0);
+
+                                  final otherNodes = room.mapNodes
+                                      .where((n) => n.subMapId != mapSubId)
+                                      .toList();
+                                  final updatedPins = pins.map((p) {
+                                    if (p.id == pin.id) {
+                                      return p.copyWith(xPercent: clampedX, yPercent: clampedY);
+                                    }
+                                    return p;
+                                  }).toList();
+
+                                  setState(() {
+                                    _tempioPinDragDeltas.remove(pin.id);
+                                  });
+                                  syncService.updateMapNodes([...otherNodes, ...updatedPins]);
+                                }
+                              : null,
+                          child: Container(
+                            width: pinSize,
+                            height: pinSize,
+                            decoration: BoxDecoration(
+                              color: const Color(0xff4a1942),
                               shape: BoxShape.circle,
                               border: Border.all(color: const Color(0xffdfc48c), width: 1.8),
                               boxShadow: [
