@@ -1784,14 +1784,20 @@ class _SubMapViewState extends State<SubMapView> {
                       syncService.setActiveMusicTrack('fight_scheletro');
                       _showGmStatblockImageDialog(context, "GUARDIANO NON-MORTO (SOLO GM)", "assets/images/guardiano_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight rovi") {
+                      VttAudioService.instance.ensureTrackById('mournweald_encounter');
+                      syncService.setActiveMusicTrack('mournweald_encounter');
                       _showGmStatblockImageDialog(context, "ROVO ASSASSINO (SOLO GM)", "assets/images/rovo_assassino_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight cultisti") {
+                      VttAudioService.instance.ensureTrackById('nine_blades');
+                      syncService.setActiveMusicTrack('nine_blades');
                       syncService.revealHandout('show_cultisti_handout');
                       _showGmStatblockImageDialog(context, "CULTISTI DEMONIACI (SOLO GM)", "assets/images/cultisti_demoniaci_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "mostra hafarmal") {
                       syncService.revealHandout('show_hafarmal_handout');
                       _showGmStatblockImageDialog(context, "HAFARMAL (SOLO GM)", "assets/images/hafarmal_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight manticora") {
+                      VttAudioService.instance.ensureTrackById('hunt_is_coming');
+                      syncService.setActiveMusicTrack('hunt_is_coming');
                       syncService.revealHandout('show_manticora_handout');
                       _showGmStatblockImagesDialog(
                         context,
@@ -1806,6 +1812,8 @@ class _SubMapViewState extends State<SubMapView> {
                       syncService.revealHandout('show_scheletri_fossa_handout');
                       _showGmStatblockImageDialog(context, "SCHELETRO DELLA FOSSA SACRIFICALE (SOLO GM)", "assets/images/scheletri_fossa_statblock.jpg");
                     } else if (actionLabel != null && actionLabel.toLowerCase() == "fight cultisti corrotti") {
+                      VttAudioService.instance.ensureTrackById('witch_of_hemwick');
+                      syncService.setActiveMusicTrack('witch_of_hemwick');
                       syncService.revealHandout('show_cultisti_corrotti_handout');
                       _showGmStatblockImageDialog(context, "CULTISTA CORROTTO (SOLO GM)", "assets/images/cultisti_corrotti_statblock.jpg");
                     } else if (actionLabel != null && (actionLabel.toLowerCase() == "fight agra" || actionLabel.toLowerCase() == "chiudi agra")) {

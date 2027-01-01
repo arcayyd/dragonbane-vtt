@@ -121,6 +121,7 @@ class GmMusicMenuButton extends StatelessWidget {
             final generalTracks = vttAudioTracks.where((t) => t.group == null).toList();
             final cavernaTracks = vttAudioTracks.where((t) => t.group == 'Caverna Oracolo').toList();
             final gugliaTracks = vttAudioTracks.where((t) => t.group == 'Guglia del Troll').toList();
+            final tempioTracks = vttAudioTracks.where((t) => t.group == 'Tempio Fiamma Purpurea').toList();
             return AlertDialog(
               backgroundColor: const Color(0xff1b1714),
               shape: RoundedRectangleBorder(
@@ -164,6 +165,7 @@ class GmMusicMenuButton extends StatelessWidget {
                             ...generalTracks.map((t) => _buildTrackTile(t, current, audio, syncService)),
                             _buildGroupSubmenu(ctx, "CAVERNA DELL'ORACOLO", 'Caverna Oracolo', cavernaTracks, current, audio),
                             _buildGroupSubmenu(ctx, "GUGLIA DEL TROLL", 'Guglia del Troll', gugliaTracks, current, audio),
+                            _buildGroupSubmenu(ctx, "TEMPIO FIAMMA PURPUREA", 'Tempio Fiamma Purpurea', tempioTracks, current, audio),
                           ],
                         ),
                       ),

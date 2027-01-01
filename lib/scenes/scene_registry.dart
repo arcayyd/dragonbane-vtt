@@ -1882,6 +1882,7 @@ const Map<String, SceneConfig> sceneRegistry = {
     mapId: 'tempio_fiamma_purpurea',
     defaultBackground: 'assets/images/tempio_fiamma_dintorni.jpg',
     defaultOverlay: SceneOverlay.none,
+    defaultMusicTrackId: 'secret_garden',
     scenes: [
       // Scene 0: 0. DINTORNI DEL TEMPIO
       SceneData(
@@ -2168,6 +2169,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 7: 7. FOSSA SACRIFICALE
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_scalinata.jpg',
+        musicTrackId: 'cold_presence',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 7. FOSSA SACRIFICALE",
           readAloud:
@@ -2203,6 +2205,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 8: 8. SALA A VOLTA
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_sala_volta.jpg',
+        musicTrackId: 'cold_presence',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 8. SALA A VOLTA",
           readAloud:
@@ -2248,6 +2251,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 9: 9. INCROCIO
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_incrocio.jpg',
+        musicTrackId: 'cold_presence',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 9. INCROCIO",
           readAloud:
@@ -2292,6 +2296,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 10: 10. CAMERA DEL TESORO
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_tesoro.jpg',
+        musicTrackId: 'cold_presence',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 10. CAMERA DEL TESORO",
           readAloud:
@@ -2313,6 +2318,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 11: 11. PORTALE
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_portale.jpg',
+        musicTrackId: 'crimson_gate',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 11. PORTALE",
           readAloud:
@@ -2351,6 +2357,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 12: 12. REGNO DEMONIACO
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_regno_demoniaco.jpg',
+        musicTrackId: 'black_star',
         gmNotes: GmNotesData(
           sectionTitle: "TEMPIO DELLA FIAMMA PURPUREA - 12. REGNO DEMONIACO",
           readAloud:
@@ -2399,6 +2406,7 @@ const Map<String, SceneConfig> sceneRegistry = {
       // Scene 14: MAPPA SOTTERRANEO (#7–#11)
       SceneData(
         backgroundAsset: 'assets/images/tempio_fiamma_mappa_sotto.jpg',
+        musicTrackId: 'cold_presence',
         gmNotes: GmNotesData(
           sectionTitle: "MAPPA — IL SOTTERRANEO (#7–#11)",
           readAloud:
