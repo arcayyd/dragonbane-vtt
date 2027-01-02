@@ -50,6 +50,12 @@ const List<VttAudioTrack> vttAudioTracks = [
     icon: Icons.person,
   ),
   VttAudioTrack(
+    id: 'heartbeat',
+    label: 'Heartbeat',
+    asset: 'assets/audio/heartbeat.mp3',
+    icon: Icons.favorite,
+  ),
+  VttAudioTrack(
     id: 'caverna_oracolo',
     label: 'Caverna Oracolo',
     asset: 'assets/audio/caverna_oracolo.mp3',

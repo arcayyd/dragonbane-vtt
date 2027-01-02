@@ -4024,6 +4024,42 @@ class _SubMapViewState extends State<SubMapView> {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "SE CHIEDONO DEL TEMPIO DELLA FIAMMA PURPUREA:",
+                    style: GoogleFonts.cinzel(
+                      color: const Color(0xffdfc48c),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.35),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: const Text(
+                      "Una spada precede le schiere,\n"
+                      "le altre attendono, chiuse nelle guaine.\n\n"
+                      "Arde la brace senza legname,\n"
+                      "non è di legna che soffre la fame.\n\n"
+                      "Due soli splendono senza mattino,\n"
+                      "e il passo divora il cammino.\n\n"
+                      "Chi torna da dove nessuno dimora,\n"
+                      "forse è tornato, forse è là ancora.",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
